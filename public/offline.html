@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>Workdesk isn’t running</title>
+   <style>
+      body { display: grid; place-items: center; min-height: 100vh; margin: 0; background: #191c34; color: #fff; font-family: 'DM Sans', system-ui, sans-serif; text-align: center; }
+      main { max-width: 420px; padding: 24px; }
+      .mark { width: 28px; height: 56px; margin: 0 auto 24px; background: #00a8a3; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+      h1 { margin: 0 0 8px; font-size: 24px; }
+      p { margin: 0 0 20px; color: #b9c2d6; line-height: 1.5; }
+      button { padding: 10px 22px; border: 0; border-radius: 999px; background: #0055b8; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+   </style>
+</head>
+<body>
+   <main>
+      <div class="mark"></div>
+      <h1>Workdesk isn’t running</h1>
+      <p>Start it with the <strong>Workdesk</strong> shortcut on your desktop. This window reloads by itself as soon as it’s up.</p>
+      <button type="button" onclick="location.reload()">Try again</button>
+   </main>
+   <script>
+      setInterval(() => fetch('/api/state', { cache: 'no-store' }).then(r => r.ok && location.reload()).catch(() => {}), 3000);
+   </script>
+</body>
+</html>
