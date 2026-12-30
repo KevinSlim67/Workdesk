@@ -1,0 +1,13 @@
+{
+  "name": "workdesk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local task and time tracker with tabs, projects, timers and Notion-ready reports",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
