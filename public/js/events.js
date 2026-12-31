@@ -35,6 +35,10 @@ import { cloudPost, loadCloud, removeCustomStatus } from './views/data.js';
 /* Events */
 
 export const actions = {
+   'data-tab': el => {
+      ui.dataTab = el.dataset.tab;
+      render();
+   },
    'toggle-theme': () => toggleTheme(),
    'follow-up': el => openFollowUpModal(el.dataset.kind, el.dataset.kind === 'item' ? itemById(el.dataset.id) : taskById(el.dataset.id)),
    'project-links': el => openLinksModal(projectById(el.dataset.id)),

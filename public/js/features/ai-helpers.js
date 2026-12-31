@@ -1,3 +1,4 @@
+import { connectionCard } from '../ui/connection-card.js';
 import { $, esc } from '../core/dom.js';
 import { todayISO } from '../core/format.js';
 import { icons } from '../core/icons.js';
@@ -40,24 +41,33 @@ async function post(url, body) {
 /* Data page card */
 
 export function aiCard() {
+   const base = { id: 'ai', icon: icons.sun, title: 'AI helpers <span class="muted small">(optional)</span>', summary: 'Summarize, Action items and Draft reply on attached emails, using Claude.' };
    if (!status) {
       loadStatus();
-      return '<section class="card data-card"><h2 class="card-title">AI helpers</h2><p class="muted">Loading…</p></section>';
+      return connectionCard({ ...base, status: 'Loading…' });
    }
-   return `
-      <section class="card data-card">
-         <h2 class="card-title">AI helpers <span class="muted small">(optional)</span></h2>
-         <p class="muted">Adds <strong>Summarize</strong>, <strong>Action items</strong> and <strong>Draft reply</strong> to attached emails, using Claude (${esc(status.model || 'Claude')}).</p>
-         <p class="small ai-warning">${icons.bell} When you use one, that email's text is sent to Anthropic's Claude API. Client emails leave this computer, so check that this is fine with your agency first.</p>
-         ${status.configured ? `
-            <p class="small">On · key ${esc(status.keyHint || '')}. Usage is billed to that API key.</p>
-            <div class="btn-group"><button class="btn btn-outline btn-sm" type="button" data-ai-act="remove-key">Turn off and remove the key</button></div>` : `
-            <form class="cloud-form" data-ai-form>
-               <input class="input" name="apiKey" type="password" placeholder="Claude API key (sk-ant-…)" autocomplete="off" spellcheck="false" aria-label="Claude API key">
-               <div class="btn-group"><button class="btn btn-primary btn-sm" type="submit">Turn on</button></div>
-            </form>
-            <p class="muted small">Get a key at console.anthropic.com → API keys. It stays on this computer, in the app's data folder, and is not included in backups or exports.</p>`}
-      </section>`;
+   const steps = `
+      <p class="small">Get an API key at console.anthropic.com → <strong>API keys</strong>. With a work email you may be asked to join Born Interactive's organization: its admin has to approve you first.</p>
+      <p class="muted small">Uses ${esc(status.model || 'Claude')}; usage is billed to the key. The key stays on this computer, in the app's data folder, and is not included in backups or exports.</p>`;
+   const warning = `<p class="small ai-warning">${icons.bell} Using a helper sends that email's text to Anthropic's Claude API. Check this is fine with your agency first.</p>`;
+   if (status.configured) {
+      return connectionCard({
+         ...base, status: 'On', on: true,
+         body: `<p class="small">Key ${esc(status.keyHint || '')}. Open an attached email to use the helpers.</p>${warning}`,
+         foot: `<button class="btn btn-outline btn-sm" type="button" data-ai-act="remove-key">Turn off</button>`,
+         steps
+      });
+   }
+   return connectionCard({
+      ...base, status: 'Off',
+      body: `
+         ${warning}
+         <form class="conn-form" data-ai-form>
+            <input class="input input-sm" name="apiKey" type="password" placeholder="Claude API key (sk-ant-…)" autocomplete="off" spellcheck="false" aria-label="Claude API key">
+            <button class="btn btn-primary btn-sm" type="submit">Turn on</button>
+         </form>`,
+      steps
+   });
 }
 
 /* Email window: the helpers and their results */

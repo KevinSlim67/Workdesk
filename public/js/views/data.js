@@ -1,3 +1,4 @@
+import { connectionCard } from '../ui/connection-card.js';
 import { aiCard } from '../features/ai-helpers.js';
 import { calendarCard } from '../features/meetings.js';
 import { esc } from '../core/dom.js';
@@ -14,40 +15,40 @@ import { toast } from '../ui/toast.js';
 import { notionStatusChip } from './project.js';
 
 export function notionCard() {
+   const steps = `
+      <ol class="steps">
+         <li>Open <a href="https://www.notion.so/profile/integrations" target="_blank" rel="noopener">Notion's connections page</a> → <strong>New connection</strong>, name it “Workdesk” and pick your workspace. On its <strong>Configuration</strong> tab, copy the <strong>API token</strong>.</li>
+         <li>Give it access to your <strong>Projects &amp; Tasks</strong> database: on the connection's <strong>Content access</strong> tab, add that database (or in Notion: the database → <strong>•••</strong> → <strong>Connections</strong>).</li>
+         <li>Paste the token and press Connect. The database link is optional: with more than one database, you pick it from a list.</li>
+      </ol>
+      <p class="muted small">The token stays on this computer (<code>data/notion.json</code>): never sent to the browser, not in backups or exports.</p>`;
    if (!notionInfo.connected) {
-      return `
-         <section class="card data-card is-wide notion-card">
-            <h2 class="card-title">${icons.notion} Notion sync</h2>
-            <p class="muted">Link each project to its page in your Notion database. Notes, checklists, links and work items then sync both ways.</p>
-            <ol class="steps">
-               <li>Open <a href="https://www.notion.so/profile/integrations" target="_blank" rel="noopener">Notion's connections page</a> → <strong>New connection</strong>, name it “Workdesk” and pick your workspace. On its <strong>Configuration</strong> tab, copy the <strong>API token</strong> (copy icon next to the dots).</li>
-               <li>Give it access to your <strong>Projects &amp; Tasks</strong> database: on the connection's <strong>Content access</strong> tab, add that database. (Or in Notion, open the database → <strong>•••</strong> → <strong>Connections</strong> → your connection.)</li>
-               <li>Paste the token below and press Connect. You don't need the database link: if the connection can see more than one database, you'll pick it from a list.</li>
-            </ol>
+      return connectionCard({
+         id: 'notion', icon: icons.notion, title: 'Notion', status: 'Not connected', wide: true,
+         summary: 'Two-way sync of each project’s page: notes, checklists, links and work items.',
+         body: `
             <form class="notion-connect" data-form="notion-connect">
                <label class="field"><span class="field-label">API token</span><input class="input input-sm" name="token" type="password" autocomplete="off" placeholder="ntn_…"></label>
                <label class="field"><span class="field-label">Database link <span class="muted">(optional)</span></span><input class="input input-sm" name="database" autocomplete="off" placeholder="Leave empty to pick from a list"></label>
                <button class="btn btn-primary btn-sm" type="submit">${icons.notion} Connect</button>
-            </form>
-            <p class="muted small">The secret stays on this computer, in <code>data/notion.json</code>. It is never sent to the browser and is not part of backups or exports.</p>
-         </section>`;
+            </form>`,
+         steps
+      });
    }
    const linked = state.projects.filter(p => p.notion?.pageId);
-   return `
-      <section class="card data-card is-wide notion-card">
-         <h2 class="card-title">${icons.notion} Notion sync <span class="notion-ok">Connected</span></h2>
-         <p class="muted">Database: <a href="${esc(notionInfo.databaseUrl || '#')}" target="_blank" rel="noopener"><strong>${esc(notionInfo.databaseTitle || 'Notion database')}</strong></a>. Link a project from its <strong>Page</strong> tab.</p>
-         ${linked.length ? `<div class="log">${linked.map(p => `
+   return connectionCard({
+      id: 'notion', icon: icons.notion, title: 'Notion', status: 'Connected', on: true, wide: true,
+      summary: `Two-way sync with <a href="${esc(notionInfo.databaseUrl || '#')}" target="_blank" rel="noopener"><strong>${esc(notionInfo.databaseTitle || 'your Notion database')}</strong></a>. Link a project from its <strong>Page</strong> tab.`,
+      body: linked.length ? `<div class="log conn-list">${linked.map(p => `
             <div class="log-row">
                <span><button type="button" class="link-btn" data-action="nav" data-view="project" data-project-id="${p.id}">${esc(projectName(p.id))}</button> → ${esc(p.notion.title || 'Notion page')} ${notionStatusChip(p.notion.status)}</span>
                <span class="muted small">${syncing.has(p.id) ? 'Syncing…' : p.notion.error ? `<span class="is-minus">${esc(p.notion.error)}</span>` : p.notion.lastSync ? `Synced ${timeAgo(p.notion.lastSync)}` : 'Not synced yet'}</span>
                <button class="icon-btn icon-btn-sm" type="button" data-action="notion-sync" data-id="${p.id}" title="Sync now" aria-label="Sync now">${icons.sync}</button>
-            </div>`).join('')}</div>` : '<p class="muted small">No project is linked yet.</p>'}
-         <div class="btn-group">
-            <button class="btn btn-sm" type="button" data-action="notion-sync-all"${linked.length ? '' : ' disabled'}>${icons.sync} Sync all linked projects</button>
-            <button class="btn btn-outline btn-sm" type="button" data-action="notion-disconnect">Disconnect Notion</button>
-         </div>
-      </section>`;
+            </div>`).join('')}</div>` : '<p class="muted small">No project is linked yet.</p>',
+      foot: `
+         <button class="btn btn-sm" type="button" data-action="notion-sync-all"${linked.length ? '' : ' disabled'}>${icons.sync} Sync all</button>
+         <button class="btn btn-outline btn-sm" type="button" data-action="notion-disconnect">Disconnect</button>`
+   });
 }
 
 export const BIPM_URL = 'https://bipm.borninteractive.net/Timesheet/Detail';
@@ -57,43 +58,43 @@ export function bipmBookmarklet() {
    return `javascript:(function(){var s=document.createElement('script');s.src='${src}?v='+Date.now();s.onerror=function(){alert('Workdesk is not running. Start it from the desktop shortcut, then click this bookmark again.')};document.body.appendChild(s)})()`;
 }
 
+const bookmarkRow = (href, label) => `
+   <div class="bipm-drag">
+      <a class="btn btn-primary btn-sm" href="${esc(href)}" data-action="bipm-bookmark" draggable="true" title="Drag me to your bookmarks bar">${icons.upload} ${label}</a>
+      <span class="small muted">Drag to your bookmarks bar (Ctrl+Shift+B shows it). Drag it again after an update.</span>
+   </div>`;
+
 export function bipmCard() {
-   return `
-      <section class="card data-card">
-         <h2 class="card-title">BIPM timesheet</h2>
-         <p class="muted">Sends a day's tracked tasks to <strong>My Timesheet</strong>: one row per task, same hours as estimated and actual (rounded to 15m), then closes each task.</p>
-         <div class="bipm-drag">
-            <a class="btn btn-primary btn-sm" href="${esc(bipmBookmarklet())}" data-action="bipm-bookmark" draggable="true" title="Drag me to your bookmarks bar">${icons.upload} Send to BIPM</a>
-            <span class="small muted">Drag this to your bookmarks bar<br>(Ctrl+Shift+B shows it)</span>
-         </div>
+   return connectionCard({
+      id: 'bipm', icon: icons.report, title: 'BIPM timesheet', status: 'Bookmark',
+      summary: 'Sends a day’s tracked tasks to My Timesheet, and checks what is already entered (Daily brief → Timesheet check).',
+      body: bookmarkRow(bipmBookmarklet(), 'Send to BIPM'),
+      steps: `
          <ol class="steps">
             <li>Open BIPM's timesheet and click the bookmark.</li>
-            <li>Check each task's BIPM project (guessed once, then remembered) and press <strong>Send</strong>.</li>
+            <li>Check each task's BIPM project (guessed once, then remembered) and press <strong>Send</strong>: one row per task, hours rounded to 15 min, then closed.</li>
          </ol>
-         <p class="muted small">First time only: if Chrome asks whether BIPM may access your local network, choose <strong>Allow</strong>.</p>
-         <div class="btn-group"><a class="btn btn-outline btn-sm" href="${BIPM_URL}" target="_blank" rel="noopener">${icons.external} Open BIPM timesheet</a></div>
-      </section>`;
+         <p class="muted small">First time only: if Chrome asks whether BIPM may access your local network, choose <strong>Allow</strong>.</p>`,
+      foot: `<a class="btn btn-outline btn-sm" href="${BIPM_URL}" target="_blank" rel="noopener">${icons.external} Open BIPM</a>`
+   });
 }
 
 export function plannerCard() {
    const n = state.items.filter(i => i.planner?.on && !i.archived).length;
    const src = `${location.origin}/bookmarklets/planner.js`;
    const bookmark = `javascript:(function(){var s=document.createElement('script');s.src='${src}?v='+Date.now();s.onerror=function(){alert('Workdesk is not running. Start it from the desktop shortcut, then click this bookmark again.')};document.body.appendChild(s)})()`;
-   return `
-      <section class="card data-card">
-         <h2 class="card-title">Microsoft Planner</h2>
-         <p class="muted">Keeps a card on the team plan for each work item you choose: title, bucket and labels from its status, priority, due date, and your Planner note plus estimate as the card text. One way only: the tracker updates Planner.</p>
-         <div class="bipm-drag">
-            <a class="btn btn-primary btn-sm" href="${esc(bookmark)}" data-action="bipm-bookmark" draggable="true" title="Drag me to your bookmarks bar">${icons.upload} Update Planner</a>
-            <span class="small muted">Drag this to your bookmarks bar<br>(Ctrl+Shift+B shows it)</span>
-         </div>
+   return connectionCard({
+      id: 'planner', icon: icons.board, title: 'Microsoft Planner', status: n ? `${n} card${n === 1 ? '' : 's'}` : 'No cards', on: !!n,
+      summary: 'Keeps a card on the team plan for the work items you choose. One way: Workdesk updates Planner.',
+      body: bookmarkRow(bookmark, 'Update Planner'),
+      steps: `
          <ol class="steps">
             <li>On a work item, tick <strong>Keep a card for this on Planner</strong> (paste a card’s link to reuse an existing one).</li>
-            <li>Open the plan’s Board, click the bookmark, check the list and press <strong>Apply</strong>.</li>
-         </ol>
-         <p class="muted small">${n ? `${n} work item${n === 1 ? '' : 's'} set to have a card.` : 'No work item is set to have a card yet.'}</p>
-         <div class="btn-group"><a class="btn btn-outline btn-sm" href="${PLANNER_BOARD_URL}" target="_blank" rel="noopener">${icons.external} Open Planner board</a></div>
-      </section>`;
+            <li>Open the plan’s Board, click the bookmark, check the list and press <strong>Apply</strong>. Title, bucket and labels follow the status; priority, due date and your note plus estimate go on the card.</li>
+            <li>Card order: drag cards in <strong>My work → On Planner</strong>, then <strong>Reorder cards</strong> in the bookmark (experimental).</li>
+         </ol>`,
+      foot: `<button class="btn btn-outline btn-sm" type="button" data-action="nav" data-view="planner">Preview cards</button><a class="btn btn-outline btn-sm" href="${PLANNER_BOARD_URL}" target="_blank" rel="noopener">${icons.external} Open Planner</a>`
+   });
 }
 
 export let cloud = null;
@@ -134,7 +135,7 @@ export function cloudCard() {
             </div>
          </form>
          ${cloud.error ? `<p class="small cloud-error">Last try failed: ${esc(cloud.error)}</p>` : ''}
-         <p class="muted small">${cloud.dir ? (cloud.last ? `Last backup ${esc(timeAgo(cloud.last))} · ${cloud.count} kept.` : 'No backup yet.') : 'Off.'} To restore one, use <strong>Import backup</strong> below.</p>
+         <p class="muted small">${cloud.dir ? (cloud.last ? `Last backup ${esc(timeAgo(cloud.last))} · ${cloud.count} kept.` : 'No backup yet.') : 'Off.'} To restore one, use <strong>Import backup</strong>.</p>
       </section>`;
 }
 
@@ -173,10 +174,13 @@ export async function removeCustomStatus(key) {
    commit();
 }
 
+const DATA_TABS = [['connections', 'Connections'], ['settings', 'Settings'], ['backup', 'Backup & export']];
+
 export function viewData() {
    const s = state;
    const now = Date.now();
-   return `
+   const tab = DATA_TABS.some(([k]) => k === ui.dataTab) ? ui.dataTab : 'connections';
+   const head = `
       <div class="page-head">
          <div>
             <div class="eyebrow">Data &amp; export</div>
@@ -184,44 +188,50 @@ export function viewData() {
             <p class="page-sub">${s.tasks.length} tasks · ${s.projects.length} projects · ${s.tabs.length} tabs · ${fmtDur(sumMs(s.tasks, now))} tracked</p>
          </div>
       </div>
-      <div class="data-grid">
-         ${notionCard()}
-         ${bipmCard()}
-         ${plannerCard()}
-         ${calendarCard()}
-         ${aiCard()}
+      <div class="tabs-bar project-tabs data-tabs" role="tablist">
+         ${DATA_TABS.map(([k, label]) => `<button type="button" class="tab${k === tab ? ' is-active' : ''}" data-action="data-tab" data-tab="${k}" role="tab" aria-selected="${k === tab}"><span class="tab-name">${label}</span></button>`).join('')}
+      </div>`;
+   if (tab === 'connections') {
+      return head + `
+         <div class="conn-grid">
+            ${notionCard()}
+            ${bipmCard()}
+            ${plannerCard()}
+            ${calendarCard()}
+            ${aiCard()}
+         </div>`;
+   }
+   if (tab === 'settings') {
+      return head + `
+         <div class="data-grid is-two">
+            ${timerSafetyCard()}
+            ${statusesCard() || '<section class="card data-card"><h2 class="card-title">Your statuses</h2><p class="muted">Statuses you type into a status dropdown show up here, so you can remove them again. None yet.</p></section>'}
+         </div>`;
+   }
+   return head + `
+      <div class="data-grid is-two">
          ${cloudCard()}
-         ${timerSafetyCard()}
-         ${statusesCard()}
          <section class="card data-card">
-            <h2 class="card-title">Copy a report to Notion</h2>
-            <p class="muted">Pick a day, week, month or year in Reports and press <strong>Copy for Notion</strong>, then paste into any Notion page. Headings and bullets come through as Notion blocks.</p>
-            <div class="btn-group"><button class="btn btn-primary btn-sm" type="button" data-action="nav" data-view="report">${icons.report} Open reports</button></div>
-         </section>
-         <section class="card data-card">
-            <h2 class="card-title">Notion database (CSV)</h2>
-            <p class="muted">Every task as one row: task, project, date, weekday, tab, minutes, hours, duration and notes.</p>
-            <ol class="steps">
-               <li>Download the CSV.</li>
-               <li>In Notion: <strong>⋯ → Import → CSV</strong>, or drag the file onto a page.</li>
-               <li>Notion creates a database you can group by Project or Date.</li>
-            </ol>
-            <div class="btn-group"><button class="btn btn-sm" type="button" data-action="export-csv" ${s.tasks.length ? '' : 'disabled'}>${icons.download} Download all tasks (.csv)</button></div>
-         </section>
-         <section class="card data-card">
-            <h2 class="card-title">Backup</h2>
-            <p class="muted">A full copy of tabs, projects, tasks and time logs. Import replaces everything currently in the app.</p>
+            <h2 class="card-title">Backup file</h2>
+            <p class="muted">A full copy of tabs, projects, tasks and time logs. Importing one replaces everything currently in the app.</p>
             <div class="btn-group">
                <button class="btn btn-sm" type="button" data-action="export-json">${icons.download} Export backup (.json)</button>
                <button class="btn btn-outline btn-sm" type="button" data-action="import-json">${icons.upload} Import backup</button>
             </div>
          </section>
          <section class="card data-card">
+            <h2 class="card-title">Export to Notion</h2>
+            <p class="muted"><strong>Report:</strong> pick a period in Reports and press <strong>Copy for Notion</strong>, then paste into any Notion page. <strong>Database:</strong> download every task as a CSV, then in Notion use <strong>⋯ → Import → CSV</strong>.</p>
+            <div class="btn-group">
+               <button class="btn btn-sm" type="button" data-action="nav" data-view="report">${icons.report} Open Reports</button>
+               <button class="btn btn-outline btn-sm" type="button" data-action="export-csv" ${s.tasks.length ? '' : 'disabled'}>${icons.download} Tasks (.csv)</button>
+            </div>
+         </section>
+         <section class="card data-card">
             <h2 class="card-title">Where it is stored</h2>
-            <p class="muted">Everything stays on this computer, in a JSON file next to the app. A daily copy is kept for the last 30 days.</p>
+            <p class="muted">Everything stays on this computer, next to the app. A copy is kept for each of the last 30 days.</p>
             <p class="small">Data file<br><code>${esc(info.dataFile || 'data/db.json')}</code></p>
-            <p class="small">Daily backups<br><code>${esc(info.backupDir || 'data/backups')}</code></p>
+            <p class="small">Daily copies<br><code>${esc(info.backupDir || 'data/backups')}</code></p>
          </section>
       </div>`;
 }
-

@@ -1,3 +1,4 @@
+import { connectionCard } from '../ui/connection-card.js';
 import { esc } from '../core/dom.js';
 import { addDays, toISO } from '../core/format.js';
 import { icons } from '../core/icons.js';
@@ -102,33 +103,36 @@ async function loadStatus() {
 }
 
 export function calendarCard() {
+   const base = { id: 'calendar', icon: icons.calendar, title: 'Outlook calendar', summary: 'Your meetings on the Calendar page and in the Daily brief (read-only), so you can see your free time.' };
    if (!status) {
       loadStatus();
-      return '<section class="card data-card"><h2 class="card-title">Outlook calendar</h2><p class="muted">Loading…</p></section>';
+      return connectionCard({ ...base, status: 'Loading…' });
    }
-   return `
-      <section class="card data-card">
-         <h2 class="card-title">Outlook calendar</h2>
-         <p class="muted">Shows your meetings on the Calendar page and in the Daily brief, read-only, so you can see your free time. Uses your calendar's published ICS link: no sign-in or app registration.</p>
-         ${status.connected ? `
-            <p class="small">Connected to <strong>${esc(status.host)}</strong>${status.fetchedAt ? ` · updated ${esc(hm(status.fetchedAt))}` : ''}.</p>
-            ${status.error ? `<p class="small cloud-error">${esc(status.error)}</p>` : ''}
-            <div class="btn-group">
-               <button class="btn btn-outline btn-sm" type="button" data-cal-act="refresh">${icons.sync} Refresh now</button>
-               <button class="btn btn-outline btn-sm" type="button" data-cal-act="disconnect">Remove</button>
-            </div>` : `
-            <ol class="steps">
-               <li>In Outlook on the web: <strong>Settings → Calendar → Shared calendars → Publish a calendar</strong>.</li>
-               <li>Pick your calendar and <strong>Can view all details</strong> (or titles only), then <strong>Publish</strong>.</li>
-               <li>Copy the <strong>ICS</strong> link and paste it here.</li>
-            </ol>
-            <p class="muted small">If "Publish a calendar" is missing or greyed out, your company has turned it off. Then this cannot be used.</p>
-            <form class="cloud-form" data-cal-form>
-               <input class="input" name="icsUrl" placeholder="https://outlook.office365.com/owa/calendar/…/calendar.ics" autocomplete="off" spellcheck="false" aria-label="ICS link">
-               <div class="btn-group"><button class="btn btn-primary btn-sm" type="submit">Connect</button></div>
-            </form>`}
-         <p class="muted small">The link works like a password: it stays on this computer, in the app's data folder, and is not included in backups or exports.</p>
-      </section>`;
+   const steps = `
+      <ol class="steps">
+         <li>In Outlook on the web: <strong>Settings → Calendar → Shared calendars → Publish a calendar</strong>.</li>
+         <li>Pick your calendar and <strong>Can view all details</strong> (or titles only), then <strong>Publish</strong>.</li>
+         <li>Copy the <strong>ICS</strong> link and paste it here.</li>
+      </ol>
+      <p class="muted small">No “Shared calendars” or “Publish a calendar”? Then your company has turned publishing off, and this cannot be used unless IT allows it.</p>
+      <p class="muted small">The link works like a password: it stays on this computer, in the app's data folder, and is not included in backups or exports.</p>`;
+   if (status.connected) {
+      return connectionCard({
+         ...base, status: 'Connected', on: true,
+         body: `<p class="small">From <strong>${esc(status.host)}</strong>${status.fetchedAt ? ` · updated ${esc(hm(status.fetchedAt))}` : ''}.</p>${status.error ? `<p class="small cloud-error">${esc(status.error)}</p>` : ''}`,
+         foot: `<button class="btn btn-outline btn-sm" type="button" data-cal-act="refresh">${icons.sync} Refresh now</button><button class="btn btn-outline btn-sm" type="button" data-cal-act="disconnect">Remove</button>`,
+         steps
+      });
+   }
+   return connectionCard({
+      ...base, status: 'Not set up',
+      body: `
+         <form class="conn-form" data-cal-form>
+            <input class="input input-sm" name="icsUrl" placeholder="Published calendar ICS link (https://…/calendar.ics)" autocomplete="off" spellcheck="false" aria-label="ICS link">
+            <button class="btn btn-primary btn-sm" type="submit">Connect</button>
+         </form>`,
+      steps
+   });
 }
 
 async function post(url, body) {

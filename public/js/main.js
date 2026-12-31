@@ -24,6 +24,7 @@ import { initShortcuts } from './features/shortcuts.js';
 import { initMeetings } from './features/meetings.js';
 import { initAiHelpers } from './features/ai-helpers.js';
 import { initTheme } from './ui/theme.js';
+import { initConnectionCards } from './ui/connection-card.js';
 import { initPlannerOrder } from './integrations/planner.js';
 import { initSidebar } from './ui/sidebar.js';
 
@@ -136,6 +137,7 @@ initShortcuts();
 initMeetings();
 initAiHelpers();
 initTheme();
+initConnectionCards();
 initPlannerOrder();
 initSidebar();
 initMain();
