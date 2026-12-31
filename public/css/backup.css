@@ -1,0 +1,16 @@
+/* Daily cloud backup */
+
+/* Daily cloud backup */
+.cloud-form {
+   display: grid;
+   gap: 10px;
+   margin: 4px 0 10px;
+}
+
+.cloud-form .input {
+   font-size: 13px;
+}
+
+.cloud-error {
+   color: var(--color-error);
+}

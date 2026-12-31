@@ -380,11 +380,12 @@
    const footText = h('span');
    const showAll = h('input', { type: 'checkbox', onchange: () => render() });
    const applyBtn = h('button', { class: 'ttp-btn is-primary', type: 'button', onclick: () => apply() }, 'Apply');
+   const reorderBtn = h('button', { class: 'ttp-btn', type: 'button', title: 'Experimental: drags your Workdesk cards on this board into the order set in Workdesk. Only cards Workdesk created or linked move, each within its own column.', onclick: () => reorder() }, 'Reorder cards');
    const root = h('div', { id: ID },
       h('style', {}, css),
       h('div', { class: 'ttp-head' }, h('h2', {}, 'Update Planner from Workdesk'), h('button', { class: 'ttp-x', type: 'button', title: 'Close', onclick: () => !running && root.remove() }, '×')),
       body,
-      h('div', { class: 'ttp-foot' }, footText, h('button', { class: 'ttp-btn', type: 'button', onclick: () => !running && load() }, 'Refresh'), applyBtn));
+      h('div', { class: 'ttp-foot' }, footText, h('button', { class: 'ttp-btn', type: 'button', onclick: () => !running && load() }, 'Refresh'), reorderBtn, applyBtn));
    document.body.append(root);
 
    const message = (text, err) => {
@@ -400,7 +401,9 @@
          const data = await tracker('/api/planner/items');
          // In progress first, then by priority (Urgent, Important, Medium, Low, none), then nearest due date
          const rank = it => (it.want.bucket === 'In Progress' ? 0 : 10) + (['Urgent', 'Important', 'Medium', 'Low'].indexOf(it.want.priority) + 1 || 5);
-         items = data.items.filter(i => !i.finished).sort((a, b) => rank(a) - rank(b) || (a.want.due || '9999').localeCompare(b.want.due || '9999') || a.want.title.localeCompare(b.want.title));
+         // An order set by dragging in Workdesk (My work → On Planner) comes first
+         const manual = it => (Number.isFinite(it.order) ? it.order : 1e9);
+         items = data.items.filter(i => !i.finished).sort((a, b) => manual(a) - manual(b) || rank(a) - rank(b) || (a.want.due || '9999').localeCompare(b.want.due || '9999') || a.want.title.localeCompare(b.want.title));
          statusLabels = data.statusLabels;
       } catch (err) {
          return message(err.message, true);
@@ -442,6 +445,7 @@
       const n = [...rows.values()].filter(r => r.check.checked).length;
       footText.textContent = n ? `${n} card${n > 1 ? 's' : ''} to update` : 'Nothing selected';
       applyBtn.disabled = running || !n;
+      reorderBtn.disabled = running;
    }
 
    async function apply(only) {
@@ -486,6 +490,121 @@
       running = false;
       updateFoot();
       footText.textContent = failed ? `${failed} could not be updated, see the red notes.` : 'All done.';
+   }
+
+   /* Reorder (experimental): Planner has no "move to position" command, so the card is dragged on the board the way
+      you would with the mouse. Only cards Workdesk created or linked are moved, only within the column they are in,
+      and each move is checked on the board; it stops at the first move Planner does not take. */
+
+   const rectOf = id => document.getElementById(id)?.getBoundingClientRect() || null;
+   const sameColumn = (a, b) => a && b && Math.abs(a.left - b.left) < 20;
+   const isAbove = (a, b) => {
+      const ra = rectOf(a);
+      const rb = rectOf(b);
+      return ra && rb && sameColumn(ra, rb) && ra.top < rb.top;
+   };
+
+   function html5Drag(src, target) {
+      const dt = new DataTransfer();
+      const s = src.getBoundingClientRect();
+      const t = target.getBoundingClientRect();
+      const at = (x, y) => ({ bubbles: true, cancelable: true, composed: true, clientX: x, clientY: y, dataTransfer: dt });
+      const sx = s.left + s.width / 2;
+      const sy = s.top + Math.min(20, s.height / 2);
+      const tx = t.left + t.width / 2;
+      const ty = t.top + 6; // the top edge of the target: drop before it
+      src.dispatchEvent(new DragEvent('dragstart', at(sx, sy)));
+      src.dispatchEvent(new DragEvent('drag', at(sx, sy)));
+      const over = document.elementFromPoint(tx, ty) || target;
+      over.dispatchEvent(new DragEvent('dragenter', at(tx, ty)));
+      over.dispatchEvent(new DragEvent('dragover', at(tx, ty)));
+      over.dispatchEvent(new DragEvent('drop', at(tx, ty)));
+      src.dispatchEvent(new DragEvent('dragend', at(tx, ty)));
+   }
+
+   async function pointerDrag(src, target) {
+      const s = src.getBoundingClientRect();
+      const t = target.getBoundingClientRect();
+      const sx = s.left + s.width / 2;
+      const sy = s.top + Math.min(20, s.height / 2);
+      const tx = t.left + t.width / 2;
+      const ty = t.top + 6;
+      const fire = (el, type, x, y, buttons) => {
+         const init = { bubbles: true, cancelable: true, composed: true, clientX: x, clientY: y, button: 0, buttons, pointerId: 1, pointerType: 'mouse', isPrimary: true };
+         el.dispatchEvent(new PointerEvent(type.replace('mouse', 'pointer'), init));
+         el.dispatchEvent(new MouseEvent(type, init));
+      };
+      fire(src, 'mousedown', sx, sy, 1);
+      for (let i = 1; i <= 12; i++) {
+         const x = sx + ((tx - sx) * i) / 12;
+         const y = sy + ((ty - sy) * i) / 12;
+         fire(document.elementFromPoint(x, y) || document.body, 'mousemove', x, y, 1);
+         await sleep(30);
+      }
+      fire(document.elementFromPoint(tx, ty) || target, 'mouseup', tx, ty, 0);
+   }
+
+   // Drags card `id` just before card `beforeId`; true when the board shows it there afterwards
+   async function moveBefore(id, beforeId) {
+      const column = rectOf(beforeId);
+      for (const attempt of [html5Drag, pointerDrag]) {
+         const src = document.getElementById(id);
+         const target = document.getElementById(beforeId);
+         if (!src || !target) return false;
+         try {
+            await attempt(src, target);
+         } catch {}
+         await sleep(1500);
+         await closeDialog().catch(() => {});
+         if (isAbove(id, beforeId)) return true;
+         // Landed in another column: stop here (the next "Apply" puts it back in its bucket)
+         if (rectOf(id) && !sameColumn(rectOf(id), column)) throw new Stop('A card ended up in another column. Stopped; press Apply to put it back in its bucket.');
+      }
+      return false;
+   }
+
+   async function reorder() {
+      if (running) return;
+      await closeDialog().catch(() => {});
+      await setFilter('').catch(() => {});
+      await sleep(500);
+      // Only Workdesk's own cards that are on the board right now, grouped by the column they are in
+      const mine = items.filter(i => i.cardId && document.getElementById(i.cardId));
+      const columns = new Map();
+      mine.forEach(i => {
+         const left = Math.round(rectOf(i.cardId).left / 20);
+         (columns.get(left) || columns.set(left, []).get(left)).push(i.cardId);
+      });
+      const todo = [...columns.values()].filter(ids => ids.some((id, n) => n && !isAbove(ids[n - 1], id)));
+      if (!todo.length) {
+         footText.textContent = mine.length < 2 ? 'Fewer than two of your cards are on the board.' : 'Your cards are already in order.';
+         return;
+      }
+      if (!confirm('Experimental: Workdesk will drag your cards on this board into the order set in Workdesk.\n\nOnly cards Workdesk created or linked are moved, each within its own column. It checks every move and stops at the first one Planner does not take.\n\nTry it?')) return;
+      running = true;
+      updateFoot();
+      let moved = 0;
+      let note = '';
+      try {
+         for (const ids of todo) {
+            // Bottom up: put each card just before the one that should follow it
+            for (let k = ids.length - 2; k >= 0; k--) {
+               if (isAbove(ids[k], ids[k + 1])) continue;
+               footText.textContent = `Moving card ${moved + 1}…`;
+               if (!(await moveBefore(ids[k], ids[k + 1]))) {
+                  note = moved ? `Moved ${moved}, then Planner did not take the next move. Stopped.` : 'Planner did not take the drag, so cards cannot be reordered from here. Nothing was changed.';
+                  throw new Stop(note);
+               }
+               moved++;
+            }
+         }
+         note = `Done: moved ${moved} card${moved === 1 ? '' : 's'}.`;
+      } catch (err) {
+         note = err instanceof Stop ? err.message : `Stopped: ${err.message}`;
+      }
+      running = false;
+      updateFoot();
+      footText.textContent = note;
    }
 
    load();

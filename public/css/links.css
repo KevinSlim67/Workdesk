@@ -1,0 +1,158 @@
+/* Links on projects and work items */
+
+/* Links on projects and work items */
+
+.hero-links {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 6px;
+   margin-top: 12px;
+}
+
+.link-chip {
+   display: inline-flex;
+   align-items: center;
+   gap: 6px;
+   padding: 4px 11px;
+   border: 1px solid var(--color-border-inverse);
+   border-radius: var(--radius-pill);
+   color: var(--color-text-light);
+   font-size: 13px;
+   font-weight: 600;
+   text-decoration: none;
+   transition: background-color 0.18s var(--ease-smooth), border-color 0.18s var(--ease-smooth);
+}
+
+.link-chip:hover {
+   border-color: var(--color-text-light);
+   background-color: rgba(255, 255, 255, 0.12);
+}
+
+.link-chip svg {
+   width: 13px;
+   height: 13px;
+}
+
+.link-chip.is-add {
+   border-style: dashed;
+   color: var(--color-text-light-muted);
+   cursor: pointer;
+}
+
+.link-row .file-open {
+   color: inherit;
+   text-decoration: none;
+}
+
+.links-box {
+   margin-bottom: 10px;
+}
+
+.people-add .links-label {
+   flex: 0 1 180px;
+}
+
+.branch-box {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: 8px;
+   margin-bottom: 18px;
+}
+
+
+.branch-name {
+   flex: 1 1 200px;
+   min-width: 0;
+   overflow: hidden;
+   padding: 6px 10px;
+   border-radius: var(--radius-sm);
+   background-color: var(--color-bg-tint);
+   color: var(--color-heading);
+   font-size: 13px;
+   text-overflow: ellipsis;
+   white-space: nowrap;
+}
+
+.link-from {
+   margin-left: 8px;
+   color: var(--color-text-subtle);
+   font-size: 12px;
+   font-style: normal;
+   font-weight: 500;
+}
+
+.links-hint,
+.links-hidden {
+   margin: 0;
+}
+
+/* Project header: links on their own full-width row under everything else */
+.project-hero > .hero-links {
+   flex-basis: 100%;
+   margin-top: 0;
+   padding-top: 18px;
+   border-top: 1px solid var(--color-border-inverse-subtle);
+}
+
+/* Project Links tab */
+.links-card + .links-card {
+   margin-top: 20px;
+}
+
+.links-card .card-title {
+   margin-bottom: 6px;
+}
+
+.links-card > .muted {
+   margin: 0 0 14px;
+}
+
+.links-card-head {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 12px;
+   margin-bottom: 12px;
+}
+
+.links-card-head .card-title {
+   margin: 0;
+}
+
+
+
+.branch-row .branch-name {
+   flex: none;
+   align-self: flex-start;
+   max-width: 100%;
+   margin-top: 4px;
+   padding: 2px 8px;
+   font-size: 12px;
+}
+
+/* Branch field (project and work item Links tabs) */
+.branch-field {
+   margin-bottom: 18px;
+}
+
+.branch-field .branch-box {
+   margin-bottom: 0;
+}
+
+.branch-input {
+   flex: 1 1 260px;
+   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.branch-hint {
+   margin: 6px 0 0;
+}
+
+.links-card .branch-field {
+   margin-bottom: 0;
+}
+
+.links-card .branch-field + .section-label {
+   margin-top: 20px;
+}

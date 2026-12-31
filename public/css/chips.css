@@ -1,0 +1,197 @@
+/* Status and priority chips */
+
+/* Status */
+
+.status-chip {
+   display: inline-flex;
+   align-items: center;
+   gap: 6px;
+   max-width: 220px;
+   padding: 2px 9px 2px 7px;
+   overflow: hidden;
+   border-radius: var(--radius-pill);
+   background-color: color-mix(in srgb, var(--st) 13%, var(--mix-base));
+   color: color-mix(in srgb, var(--st) 82%, var(--mix-ink));
+   font-size: 12px;
+   font-weight: 700;
+   line-height: 1.35;
+   text-overflow: ellipsis;
+   white-space: nowrap;
+   transition: background-color 0.18s var(--ease-smooth), opacity 0.18s var(--ease-smooth);
+}
+
+.status-chip::before {
+   content: '';
+   flex: none;
+   width: 7px;
+   height: 7px;
+   border-radius: 50%;
+   background-color: var(--st);
+}
+
+.status-chip:hover {
+   background-color: color-mix(in srgb, var(--st) 22%, var(--mix-base));
+}
+
+.status-chip.is-none {
+   background-color: transparent;
+   color: var(--color-text-subtle);
+   font-weight: 600;
+   opacity: 0;
+}
+
+.status-chip.is-none::before {
+   background-color: transparent;
+   box-shadow: inset 0 0 0 1.5px var(--color-text-subtle);
+}
+
+.task:hover .status-chip.is-none,
+.item-row:hover .status-chip.is-none,
+.status-chip.is-none:focus-visible {
+   opacity: 1;
+}
+
+.status-chip.is-none:hover {
+   background-color: var(--color-bg-tint);
+}
+
+.item-row .status-chip {
+   flex: none;
+}
+
+.item-chip.has-status {
+   max-width: 380px;
+}
+
+.item-chip-name {
+   overflow: hidden;
+   text-overflow: ellipsis;
+}
+
+.item-chip-status {
+   display: inline-flex;
+   flex: none;
+   align-items: center;
+   gap: 5px;
+   margin-left: 3px;
+   padding-left: 8px;
+   border-left: 1px solid rgba(25, 28, 52, 0.18);
+   color: color-mix(in srgb, var(--st) 80%, var(--mix-ink));
+   font-weight: 600;
+}
+
+.item-chip-status::before {
+   content: '';
+   width: 6px;
+   height: 6px;
+   border-radius: 50%;
+   background-color: var(--st);
+}
+
+.item-chip:hover .item-chip-status {
+   border-left-color: rgba(255, 255, 255, 0.35);
+   color: var(--color-text-light);
+}
+
+.task.is-closed .task-title {
+   color: var(--color-text-muted);
+}
+
+.task.is-closed:not(:hover) {
+   opacity: 0.72;
+}
+
+.status-filter {
+   width: 210px;
+}
+
+/* Priority */
+
+.prio-chip {
+   display: inline-flex;
+   align-items: center;
+   gap: 4px;
+   padding: 2px 8px 2px 6px;
+   border-radius: var(--radius-xs);
+   background-color: color-mix(in srgb, var(--prio) 13%, var(--mix-base));
+   color: color-mix(in srgb, var(--prio) 85%, var(--mix-ink));
+   font-size: 12px;
+   font-weight: 700;
+   line-height: 1.3;
+   transition: background-color 0.18s var(--ease-smooth), color 0.18s var(--ease-smooth), opacity 0.18s var(--ease-smooth);
+}
+
+.prio-chip svg {
+   flex: none;
+   width: 12px;
+   height: 12px;
+}
+
+.prio-chip:hover {
+   background-color: color-mix(in srgb, var(--prio) 22%, var(--mix-base));
+}
+
+.prio-chip.is-none {
+   padding: 2px 4px;
+   background-color: transparent;
+   color: var(--color-text-subtle);
+   opacity: 0;
+}
+
+.task:hover .prio-chip.is-none,
+.item-row:hover .prio-chip.is-none,
+.prio-chip.is-none:focus-visible {
+   opacity: 1;
+}
+
+.prio-chip.is-none:hover {
+   background-color: var(--color-bg-tint);
+   color: var(--color-heading);
+}
+
+.item-row .prio-chip {
+   flex: none;
+}
+
+.prio-opt {
+   display: inline-flex;
+   align-items: center;
+   gap: 8px;
+}
+
+.prio-opt::before {
+   content: '';
+   width: 9px;
+   height: 9px;
+   border-radius: 2px;
+   background-color: var(--prio);
+}
+
+.panel-tools,
+.list-tools {
+   display: flex;
+   align-items: center;
+   gap: 12px;
+}
+
+.list-tools {
+   justify-content: flex-end;
+   margin-bottom: 14px;
+}
+
+.segmented.is-sm {
+   padding: 3px;
+}
+
+.segmented.is-sm button {
+   display: inline-flex;
+   align-items: center;
+   gap: 5px;
+   padding: 5px 12px;
+   font-size: 13px;
+}
+
+.segmented.is-sm svg {
+   width: 12px;
+   height: 12px;
+}

@@ -1,0 +1,28 @@
+/* Your statuses (Data page) */
+
+/* Your statuses (Data page) */
+.custom-statuses {
+   display: flex;
+   flex-direction: column;
+   border: 1px solid var(--color-border);
+   border-radius: var(--radius-sm);
+}
+
+.custom-status {
+   display: flex;
+   align-items: center;
+   gap: 12px;
+   padding: 8px 10px 8px 14px;
+}
+
+.custom-status + .custom-status {
+   border-top: 1px solid var(--color-border);
+}
+
+.custom-status .btn {
+   margin-left: auto;
+}
+
+.custom-status .status-chip {
+   cursor: default;
+}

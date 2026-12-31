@@ -1,0 +1,85 @@
+/* Waiting on others and follow-ups */
+
+/* Waiting on others */
+
+.waiting-fields {
+   display: grid;
+   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+   gap: 12px;
+   margin-bottom: 14px;
+   padding: 12px 14px;
+   border-left: 3px solid #d48806;
+   border-radius: var(--radius-sm);
+   background-color: rgba(212, 136, 6, 0.07);
+}
+
+.form-grid .waiting-fields {
+   grid-column: 1 / -1;
+   margin-bottom: 0;
+}
+
+.waiting-fields[hidden] {
+   display: none;
+}
+
+.wait-chip {
+   padding: 2px 8px;
+   border-radius: var(--radius-pill);
+   background-color: var(--color-card-light);
+   color: var(--color-text-muted);
+   font-size: 12px;
+   font-weight: 600;
+   white-space: nowrap;
+}
+
+.wait-chip.is-late {
+   background-color: rgba(245, 5, 55, 0.1);
+   color: var(--color-error);
+}
+
+.follow-btn svg {
+   width: 13px;
+   height: 13px;
+}
+
+.follow-note {
+   margin-top: 10px;
+   color: var(--color-error);
+}
+
+.fu-people {
+   display: flex;
+   flex-direction: column;
+   margin-bottom: 14px;
+   border: 1px solid var(--color-border);
+   border-radius: var(--radius-sm);
+}
+
+.fu-person {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   padding: 8px 12px;
+   cursor: pointer;
+}
+
+.fu-person + .fu-person {
+   border-top: 1px solid var(--color-border);
+}
+
+.fu-person span {
+   display: flex;
+   flex-direction: column;
+}
+
+.fu-person small {
+   color: var(--color-text-muted);
+   font-size: 12px;
+}
+
+.fu-message,
+.standup-text {
+   font-family: inherit;
+   font-size: 14px;
+   line-height: 1.5;
+}

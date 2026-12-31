@@ -1,0 +1,160 @@
+/* Collapsible parents, subprojects and quick project switch */
+
+/* Collapsible parents */
+
+.nav-caret {
+   display: inline-flex;
+   flex: none;
+   align-items: center;
+   gap: 4px;
+   height: 22px;
+   padding: 0 4px;
+   border-radius: var(--radius-pill);
+   color: var(--color-text-subtle);
+   cursor: pointer;
+   transition: background-color 0.18s var(--ease-smooth), color 0.18s var(--ease-smooth);
+}
+
+.nav-caret svg {
+   width: 14px;
+   height: 14px;
+   transform: rotate(90deg);
+   transition: transform 0.25s var(--ease-smooth);
+}
+
+.nav-caret.is-closed svg {
+   transform: rotate(0deg);
+}
+
+.nav-caret:hover {
+   background-color: var(--color-bg-tint);
+   color: var(--color-heading);
+}
+
+.nav-link.is-active .nav-caret {
+   color: var(--color-text-light-muted);
+}
+
+.nav-link.is-active .nav-caret:hover {
+   background-color: var(--color-border-inverse-subtle);
+   color: var(--color-text-light);
+}
+
+.nav-caret-count {
+   min-width: 16px;
+   padding: 0 5px;
+   border-radius: var(--radius-pill);
+   background-color: var(--color-bg-tint);
+   color: var(--color-heading);
+   font-size: 11px;
+   font-weight: 700;
+   line-height: 16px;
+   text-align: center;
+}
+
+.nav-link.is-active .nav-caret-count {
+   background-color: var(--color-border-inverse-subtle);
+   color: var(--color-text-light);
+}
+
+/* Subprojects */
+
+.nav-link.is-sub {
+   position: relative;
+   padding-block: 7px;
+   padding-left: 34px;
+   font-size: 14px;
+   font-weight: 500;
+}
+
+.nav-link.is-sub::before {
+   content: '';
+   position: absolute;
+   top: 0;
+   bottom: 0;
+   left: 16px;
+   width: 1px;
+   background-color: var(--color-border);
+}
+
+.nav-link.is-sub .project-dot {
+   width: 8px;
+   height: 8px;
+}
+
+.nav-link.is-sub.is-active::before {
+   background-color: transparent;
+}
+
+.select2-sub {
+   display: block;
+   padding-left: 16px;
+   border-left: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.select2-sub small {
+   margin-left: 8px;
+   color: var(--color-text-light-muted);
+   font-size: 11px;
+   font-weight: 500;
+}
+
+.select2-results__option--selected .select2-sub small {
+   font-weight: 500;
+}
+
+.eyebrow-link {
+   color: inherit;
+   font: inherit;
+   letter-spacing: inherit;
+   text-transform: inherit;
+   text-decoration: underline;
+   text-decoration-color: transparent;
+   text-underline-offset: 3px;
+   transition: text-decoration-color 0.18s var(--ease-smooth);
+}
+
+.eyebrow-link:hover {
+   text-decoration-color: currentColor;
+}
+
+.add-task.has-project {
+   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 190px auto;
+}
+
+.add-task.has-project .add-task-title {
+   grid-column: 1 / -1;
+}
+
+/* Quick project switch */
+
+.tag-btn {
+   cursor: pointer;
+   transition: filter 0.18s var(--ease-smooth), box-shadow 0.18s var(--ease-smooth);
+}
+
+.tag-btn:hover {
+   filter: brightness(0.9);
+   box-shadow: 0 0 0 2px var(--color-bg-light), 0 0 0 3px var(--tag-bg, var(--color-border));
+}
+
+.tag-btn.tag-outline:hover {
+   color: var(--color-heading);
+   filter: none;
+}
+
+.project-picker {
+   position: absolute;
+   z-index: 30;
+   width: 280px;
+   height: 0;
+}
+
+.project-picker .select2-container {
+   visibility: hidden;
+}
+
+.project-picker .select2-container--default .select2-selection--single.select2-kettaneh {
+   height: 0;
+   border: 0;
+}

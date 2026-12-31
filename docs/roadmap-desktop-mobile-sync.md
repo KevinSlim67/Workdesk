@@ -7,16 +7,17 @@ Planning notes from 2026-12-30. Nothing below step 1 is built yet. Read this bef
 | Step | What | Status |
 |---|---|---|
 | 1 | Installable desktop app (PWA) | **Done 2026-12-30** |
-| 1b | Electron/Tauri wrapper (tray icon, autostart, installer) | Optional, not started |
+| 1b | Server starts hidden at Windows sign-in (`workdesk-server.vbs` + Startup-folder shortcut "Workdesk (background)"; `Stop Workdesk.cmd` stops it; log in `data/server.log`) | **Done 2026-12-31** |
+| 1c | Electron/Tauri wrapper (tray icon, installer) | Optional, probably not needed now |
 | 2 | Mobile access | Not started |
 | 3 | Real database, accounts, sync across devices | Not started |
 
 ## How the app works today (what any change has to respect)
 
-- Node 22 HTTP server, no dependencies: `server.js` (+ `notion.js`, `emails.js`, `notify.js`). Port **4877** (`PORT` env). Do not use 4321 (SharePoint `heft start`).
-- Client is a vanilla JS single-page app: `public/app.js` (+ `editor.js`, `planner.js`, `bipm.js`), `styles.css`, no build step.
+- Node 22 HTTP server, no dependencies: `server.js` starts `server/app.js` (routes in `server/routes/`, see `docs/architecture.md`). Port **4877** (`PORT` env). Do not use 4321 (SharePoint `heft start`).
+- Client is a vanilla JS single-page app made of ES modules in `public/js/` (entry `main.js`), styles in `public/css/`, no build step.
 - **Storage is local JSON** in `data/` (`db.json` = the whole state, plus `notion.json` with the Notion token, `emails/`, `files/`, `cloud-backup.json`). `data/` is git-ignored.
-- **The client saves the whole state in one `PUT /api/state`.** Last writer wins. This is the main thing that has to change for multi-device sync.
+- **The client saves the whole state in one `PUT /api/state`** (`public/js/store.js` → `server/routes/core.js`). Last writer wins. This is the main thing that has to change for multi-device sync.
 - Records already carry `updatedAt` (tasks, items), which helps a per-record sync.
 - Started by `Start Workdesk.cmd` (desktop shortcut "Workdesk"). The launcher only kills its own `node server.js`.
 - Security rules to preserve: the Notion token never goes to the browser, exports or backups; non-GET `/api/files/*` need the `X-Tasks-Tracker: 1` header; files are served only from inside `FILES_DIR`.

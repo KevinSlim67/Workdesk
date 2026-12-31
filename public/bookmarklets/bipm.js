@@ -89,6 +89,81 @@
       return new Set([...String(html).matchAll(/data-request-id="([^"]+)"/g)].map(m => m[1]));
    }
 
+   /* What is already entered: the "Day totals" row of each week's timesheet grid, sent to Workdesk so it can
+      compare with what was tracked. Only reads; skipped quietly when the grid does not look as expected. */
+
+   function dayTotals(html, weekStart) {
+      const doc = new DOMParser().parseFromString(String(html), 'text/html');
+      const label = [...doc.querySelectorAll('td, th, div, span')].find(el => /^\s*day totals?\s*$/i.test(el.textContent));
+      if (!label) return null;
+      const week = [...Array(7)].map((_, i) => {
+         const d = new Date(`${weekStart}T12:00`);
+         d.setDate(d.getDate() + i);
+         return d;
+      });
+      const hoursIn = el => {
+         const m = (el?.textContent || '').match(/(\d+(?:[.,]\d+)?)\s*h\b/i);
+         return m ? parseFloat(m[1].replace(',', '.')) : null;
+      };
+      // In a table: line the totals row up with the date headers (12/28 …), so extra columns do not matter
+      const table = label.closest('table');
+      if (table) {
+         const columns = tr => {
+            let at = 0;
+            return [...tr.cells].map(cell => {
+               const c = { cell, at };
+               at += cell.colSpan || 1;
+               return c;
+            });
+         };
+         const header = [...table.rows].find(tr => week.filter(d => tr.textContent.includes(`${d.getMonth() + 1}/${d.getDate()}`)).length >= 7);
+         const totalsRow = label.closest('tr');
+         if (header && totalsRow) {
+            const cellsAt = columns(totalsRow);
+            const out = {};
+            let found = 0;
+            columns(header).forEach(({ cell, at }) => {
+               const d = week.find(x => new RegExp(`(^|\\D)${x.getMonth() + 1}/${x.getDate()}(\\D|$)`).test(cell.textContent));
+               if (!d) return;
+               const v = hoursIn(cellsAt.find(c => c.at === at)?.cell);
+               if (v === null) return;
+               out[iso(d)] = v;
+               found++;
+            });
+            if (found === 7) return out;
+         }
+      }
+      // The row: the nearest ancestor holding at least 7 "<n>h" values
+      const hourCells = root => [...root.querySelectorAll('*')].filter(el => !el.children.length && /^\s*\d+(?:[.,]\d+)?\s*h\s*$/i.test(el.textContent));
+      let row = label.closest('tr') || label.parentElement;
+      while (row && hourCells(row).length < 7) row = row.parentElement;
+      if (!row) return null;
+      const values = hourCells(row).map(el => parseFloat(el.textContent.replace(',', '.')));
+      if (values.length !== 7) return null; // not sure which value is which day: better nothing than wrong
+      const out = {};
+      values.forEach((v, i) => {
+         const d = new Date(`${weekStart}T12:00`);
+         d.setDate(d.getDate() + i);
+         out[iso(d)] = v;
+      });
+      return out;
+   }
+
+   async function reportEntered(weeks = 4) {
+      const days = {};
+      for (let w = 0; w < weeks; w++) {
+         const d = new Date(`${mondayOf(today)}T12:00`);
+         d.setDate(d.getDate() - 7 * w);
+         const monday = iso(d);
+         const totals = dayTotals(await bipm(`/Timesheet/GridPartial?weekStart=${monday}`, { method: 'GET' }), monday);
+         if (!totals) return null;
+         Object.assign(days, totals);
+      }
+      Object.keys(days).forEach(k => k > today && delete days[k]);
+      await tracker('/api/bipm/entered', { days });
+      return days;
+   }
+
    async function scheduleStart(date) {
       if (date === today) {
          try {
@@ -392,9 +467,12 @@
       sending = false;
       if (!failed) {
          await load(date);
+         reportEntered().catch(() => {});
          body.prepend(h('div', { class: 'ttb-msg', style: 'padding:14px 6px;color:#17a34a' }, `Done. Close this panel to see the timesheet updated.`));
       } else updateTotal();
    }
 
    load(date);
+   // In the background: tell Workdesk what is entered for the last weeks (for its "Timesheet check")
+   reportEntered().catch(() => {});
 })();

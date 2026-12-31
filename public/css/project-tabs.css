@@ -1,0 +1,114 @@
+/* Project tabs and Notion bar */
+
+/* Project tabs and Notion bar */
+
+.project-tabs {
+   margin-bottom: 18px;
+}
+
+.tab-count {
+   display: inline-block;
+   min-width: 20px;
+   padding: 1px 7px;
+   border-radius: var(--radius-pill);
+   background-color: var(--color-bg-light);
+   color: var(--color-text-muted);
+   font-size: 12px;
+   font-weight: 600;
+   text-align: center;
+}
+
+.tab.is-active .tab-count {
+   background-color: var(--color-secondary);
+   color: var(--color-text-light);
+}
+
+.notion-bar {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: 10px;
+   margin-bottom: 14px;
+   padding: 10px 14px;
+   border-radius: var(--radius-sm);
+   background-color: var(--color-bg-light);
+   box-shadow: var(--shadow-card);
+   color: var(--color-text-muted);
+   font-size: 14px;
+}
+
+.notion-bar > svg {
+   flex: none;
+   width: 18px;
+   height: 18px;
+   color: var(--color-heading);
+}
+
+.notion-bar .spacer {
+   flex: 1;
+}
+
+.notion-page {
+   display: inline-flex;
+   align-items: center;
+   gap: 5px;
+   color: var(--color-heading);
+   font-weight: 700;
+   text-decoration: none;
+}
+
+.notion-page svg {
+   width: 12px;
+   height: 12px;
+   color: var(--color-text-subtle);
+}
+
+.notion-page:hover {
+   color: var(--color-primary);
+}
+
+.notion-bar.is-error .notion-state {
+   color: var(--color-error);
+   font-weight: 600;
+}
+
+.notion-bar.is-busy .notion-state {
+   color: var(--color-primary);
+   font-weight: 600;
+   animation: blink 1.4s ease-in-out infinite;
+}
+
+.notion-status {
+   display: inline-flex;
+   align-items: center;
+   gap: 6px;
+   padding: 2px 9px;
+   border-radius: var(--radius-pill);
+   background-color: color-mix(in srgb, var(--status) 18%, var(--mix-base));
+   color: color-mix(in srgb, var(--status) 78%, var(--mix-ink));
+   font-size: 12px;
+   font-weight: 600;
+   letter-spacing: 0;
+   text-transform: none;
+   vertical-align: middle;
+}
+
+.notion-status::before {
+   content: '';
+   width: 6px;
+   height: 6px;
+   border-radius: 50%;
+   background-color: var(--status);
+}
+
+.link-btn {
+   color: var(--color-primary);
+   font-weight: 600;
+   text-decoration: underline;
+   text-decoration-color: rgba(0, 85, 184, 0.35);
+   text-underline-offset: 3px;
+}
+
+.link-btn:hover {
+   text-decoration-color: currentColor;
+}

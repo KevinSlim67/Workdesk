@@ -1,0 +1,65 @@
+/* People involved */
+
+/* People involved (task and work item modals) */
+
+.people-box {
+   gap: 10px;
+}
+
+.person-row .file-open {
+   cursor: default;
+}
+
+.person-row .file-open:hover {
+   background-color: transparent;
+}
+
+.person-avatar {
+   font-size: 12px;
+   font-weight: 700;
+   letter-spacing: 0.02em;
+}
+
+.person-meta {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 0 6px;
+}
+
+.file-main .person-meta span,
+.file-main .person-meta a {
+   overflow: visible;
+}
+
+.person-meta a {
+   color: var(--color-primary);
+   text-decoration: none;
+}
+
+.person-meta a:hover {
+   text-decoration: underline;
+}
+
+.person-meta i {
+   font-style: normal;
+   opacity: 0.6;
+}
+
+.people-add {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 8px;
+}
+
+.people-add .input {
+   flex: 1 1 180px;
+}
+
+.people-hidden[hidden] {
+   display: none;
+}
+
+.people-copy {
+   display: flex;
+   justify-content: flex-end;
+}

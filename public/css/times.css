@@ -1,0 +1,91 @@
+/* Task history and steady live times */
+
+/* Task history */
+
+.history {
+   border: 1px solid var(--color-border);
+   border-radius: var(--radius-sm);
+}
+
+.history summary {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   padding: 10px 14px;
+   color: var(--color-heading);
+   font-size: 14px;
+   font-weight: 700;
+   cursor: pointer;
+   list-style: none;
+   user-select: none;
+}
+
+.history summary::-webkit-details-marker {
+   display: none;
+}
+
+.history summary::before {
+   content: '';
+   width: 8px;
+   height: 8px;
+   border-right: 2px solid currentColor;
+   border-bottom: 2px solid currentColor;
+   transform: rotate(-45deg);
+   transition: transform 0.25s var(--ease-smooth);
+}
+
+.history[open] summary::before {
+   transform: rotate(45deg);
+}
+
+.history summary .muted {
+   font-weight: 500;
+}
+
+.history .log {
+   border: 0;
+   border-top: 1px solid var(--color-border);
+   border-radius: 0;
+}
+
+/* Steady live times: every digit gets the same width, and each time sits in a fixed box */
+
+.tabular,
+[data-ids],
+[data-clock] {
+   font-family: 'Tabular Digits', var(--font-main);
+   font-variant-numeric: tabular-nums;
+}
+
+.task-time,
+.item-time,
+.total-badge b,
+.nav-meta,
+.day-head .tabular,
+.activity-day-head b,
+.activity-row .tabular {
+   display: inline-block;
+   min-width: 6.2em;
+   white-space: nowrap;
+   text-align: right;
+}
+
+.tab.has-running .tab-meta [data-ids] {
+   display: inline-block;
+   min-width: 5.6em;
+   white-space: nowrap;
+   text-align: left;
+}
+
+.running-time,
+.running-row-time {
+   display: inline-block;
+   min-width: 4em;
+   white-space: nowrap;
+   text-align: right;
+}
+
+.stat strong,
+.tile strong {
+   white-space: nowrap;
+}

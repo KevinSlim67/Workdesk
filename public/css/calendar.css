@@ -1,0 +1,335 @@
+/* Calendar */
+
+/* Calendar */
+
+.cal {
+   display: grid;
+   grid-template-columns: repeat(5, minmax(0, 1fr)) repeat(2, minmax(0, 0.72fr));
+   overflow: hidden;
+   border: 1px solid var(--color-border);
+   border-radius: 16px;
+   background-color: var(--color-bg-light);
+   box-shadow: var(--shadow-card);
+}
+
+.cal-head {
+   padding: 14px 14px 10px;
+   border-bottom: 1px solid var(--color-border);
+   color: var(--color-text-muted);
+   font-size: 11px;
+   font-weight: 700;
+   letter-spacing: 0.08em;
+   text-transform: uppercase;
+}
+
+.cal-head.is-weekend {
+   color: var(--color-text-subtle);
+}
+
+.cal-cell {
+   position: relative;
+   display: flex;
+   flex-direction: column;
+   gap: 6px;
+   min-width: 0;
+   min-height: 124px;
+   padding: 10px 10px 12px;
+   border-right: 1px solid var(--color-border);
+   border-bottom: 1px solid var(--color-border);
+   background-color: var(--color-bg-light);
+   text-align: left;
+   transition: background-color 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth);
+}
+
+.cal-cell:nth-child(7n) {
+   border-right: 0;
+}
+
+.cal-cell:nth-last-child(-n + 7) {
+   border-bottom: 0;
+}
+
+.cal-cell:hover {
+   z-index: 1;
+   background-color: var(--color-hover);
+   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-primary) 40%, transparent);
+}
+
+.cal-cell.is-weekend {
+   background-color: var(--color-hover);
+}
+
+.cal-cell.is-other {
+   background-color: var(--color-hover);
+   background-image: repeating-linear-gradient(135deg, transparent 0 8px, rgba(25, 28, 52, 0.025) 8px 9px);
+}
+
+.cal-cell.is-other .cal-date {
+   color: var(--color-text-subtle);
+   font-weight: 600;
+}
+
+.cal-cell.is-today {
+   background-color: color-mix(in srgb, var(--color-bg-tint) 55%, var(--mix-base));
+   box-shadow: inset 0 3px 0 var(--color-primary);
+}
+
+.cal-cell.is-today:hover {
+   box-shadow: inset 0 3px 0 var(--color-primary), inset 0 0 0 1.5px color-mix(in srgb, var(--color-primary) 40%, transparent);
+}
+
+.cal-top {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+}
+
+.cal-date {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   min-width: 28px;
+   height: 28px;
+   border-radius: 50%;
+   color: var(--color-heading);
+   font-size: 14px;
+   font-weight: 700;
+}
+
+.cal-cell.is-today .cal-date {
+   background-color: var(--color-primary);
+   color: var(--color-text-light);
+}
+
+.cal-today-label {
+   color: var(--color-primary);
+   font-size: 11px;
+   font-weight: 700;
+   letter-spacing: 0.04em;
+   text-transform: uppercase;
+}
+
+.cal-entries {
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+   min-width: 0;
+}
+
+.cal-entry {
+   display: flex;
+   align-items: center;
+   gap: 5px;
+   min-width: 0;
+   padding: 3px 8px;
+   overflow: hidden;
+   border-radius: 6px;
+   font-size: 12px;
+   line-height: 1.35;
+   text-overflow: ellipsis;
+   white-space: nowrap;
+}
+
+.cal-entry.is-reminder {
+   border-left: 3px solid var(--prio);
+   background-color: color-mix(in srgb, var(--prio) 10%, var(--mix-base));
+   color: var(--color-heading);
+}
+
+.cal-entry b {
+   flex: none;
+   font-weight: 700;
+}
+
+.cal-entry.is-due {
+   background-color: var(--color-bg-tint);
+   color: var(--color-heading);
+}
+
+.cal-entry.is-due svg {
+   flex: none;
+   width: 10px;
+   height: 10px;
+   color: var(--color-accent);
+}
+
+.cal-entry.is-overdue {
+   background-color: var(--color-danger-tint);
+   color: var(--color-error);
+}
+
+.cal-entry.is-done {
+   opacity: 0.55;
+   text-decoration: line-through;
+}
+
+.cal-more {
+   padding-left: 8px;
+   color: var(--color-text-muted);
+   font-size: 11px;
+   font-weight: 600;
+}
+
+.cal-tasks {
+   display: flex;
+   flex-direction: column;
+   gap: 5px;
+   margin-top: auto;
+}
+
+.cal-tasks-text {
+   display: flex;
+   align-items: baseline;
+   justify-content: space-between;
+   gap: 6px;
+   color: var(--color-text-muted);
+   font-size: 11px;
+   font-weight: 600;
+}
+
+.cal-tasks-text strong {
+   color: var(--color-heading);
+   font-size: 12px;
+   font-weight: 700;
+}
+
+.cal-bar {
+   display: block;
+   height: 6px;
+   overflow: hidden;
+   border-radius: 99px;
+   background-color: var(--color-surface-2);
+}
+
+.cal-bar-fill {
+   display: flex;
+   height: 100%;
+   gap: 1px;
+   overflow: hidden;
+   border-radius: 99px;
+}
+
+.cal-bar-fill i {
+   min-width: 3px;
+   background-color: var(--seg);
+}
+
+.cal-cell.is-past:not(.is-today) .cal-bar-fill {
+   opacity: 0.85;
+}
+
+@media (max-width: 1100px) {
+   .brief-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+   }
+
+   .brief-main,
+   .brief-side {
+      grid-column: auto;
+   }
+
+   .cal-cell {
+      min-height: 90px;
+   }
+}
+
+/* Outlook meetings (read-only, from the published calendar) */
+.cal-entry.is-meeting {
+   --prio: #7c8db5;
+   background-color: rgba(124, 141, 181, 0.14);
+   color: var(--color-heading);
+}
+
+.cal-entry.is-meeting svg {
+   width: 11px;
+   height: 11px;
+   margin-right: 2px;
+   vertical-align: -1px;
+}
+
+.cal-entry.is-meeting.is-free {
+   opacity: 0.7;
+}
+
+.meeting-row {
+   flex-wrap: nowrap;
+   align-items: flex-start;
+}
+
+.meeting-row:hover {
+   background-color: transparent;
+}
+
+.meeting-row .meeting-icon {
+   display: inline-flex;
+   flex: none;
+   margin-top: 2px;
+   color: #7c8db5;
+}
+
+.meeting-row .meeting-icon svg {
+   width: 15px;
+   height: 15px;
+}
+
+.meeting-title {
+   display: flex;
+   flex: 1;
+   flex-direction: column;
+   min-width: 0;
+}
+
+.meeting-title strong,
+.meeting-title small {
+   overflow: hidden;
+   text-overflow: ellipsis;
+   white-space: nowrap;
+}
+
+.meeting-title strong {
+   color: var(--color-heading);
+   font-size: 14px;
+   font-weight: 600;
+}
+
+.meeting-title small {
+   color: var(--color-text-muted);
+   font-size: 12px;
+}
+
+.meeting-when {
+   display: inline-flex;
+   align-items: center;
+   gap: 8px;
+   color: var(--color-text-muted);
+   font-size: 12px;
+   font-weight: 600;
+}
+
+.meeting-row.is-past {
+   opacity: 0.55;
+}
+
+.meeting-row.is-free strong {
+   color: var(--color-text-muted);
+   font-weight: 500;
+}
+
+.meeting-row.is-live {
+   background-color: rgba(0, 85, 184, 0.06);
+}
+
+.meeting-now {
+   padding: 0 7px;
+   border-radius: var(--radius-pill);
+   background-color: var(--color-primary);
+   color: var(--color-text-light);
+   font-size: 10.5px;
+   font-weight: 700;
+}
+
+.meeting-free {
+   margin: 10px 0 0;
+}
+

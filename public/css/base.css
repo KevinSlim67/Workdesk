@@ -1,0 +1,196 @@
+/* Fonts, design tokens and page defaults */
+
+@font-face {
+   font-family: 'DM Sans';
+   src: url('/fonts/DMSans-Variable.woff2') format('woff2-variations'), url('/fonts/DMSans-Variable.woff2') format('woff2');
+   font-weight: 100 1000;
+   font-style: normal;
+   font-display: swap;
+}
+
+/* DM Sans has no fixed-width digits, so live times borrow only Inter's digits and colon. */
+@font-face {
+   font-family: 'Tabular Digits';
+   src: url('/fonts/Inter-Digits.woff2') format('woff2');
+   font-weight: 100 900;
+   font-style: normal;
+   font-display: swap;
+   unicode-range: U+0030-0039, U+003A;
+}
+
+:root {
+   --color-primary: #0055b8;
+   --color-secondary: #191c34;
+   --color-accent: #00a8a3;
+   --color-accent-bright: #19d3c5;
+   --color-red: #f50537;
+   --color-bg-deep: #011e41;
+   --color-bg-tint: #dee8f3;
+   --color-bg-light: #ffffff;
+   --color-card-light: #eaecef;
+   --color-text-dark: #171a1f;
+   --color-text-muted: #61686b;
+   --color-text-subtle: #949b9e;
+   --color-text-light: #ffffff;
+   --color-text-light-muted: rgba(255, 255, 255, 0.7);
+   --color-border: #d7dcdf;
+   --color-border-input: #dddddd;
+   --color-border-card: rgba(0, 0, 29, 0.12);
+   --color-border-inverse: rgba(255, 255, 255, 0.3);
+   --color-border-inverse-subtle: rgba(255, 255, 255, 0.1);
+   --color-success: #0b6b36;
+   --color-error: #c4002b;
+   --color-placeholder: #868686;
+   --color-heading: #191c34; /* text in the navy; --color-secondary is the navy as a surface */
+   --color-hover: #f7f9fb;
+   --color-surface-2: #edf0f3;
+   --color-danger-tint: #fde6eb;
+   --color-warn-tint: #fff4e0;
+   --color-ok-tint: #e3f5ea;
+   --color-tint-strong: #cfdcea;
+   --mix-base: #ffffff; /* what tinted chips are mixed with */
+   --mix-ink: #000000; /* what chip text is darkened with */
+   color-scheme: light;
+
+   --font-main: 'DM Sans', sans-serif;
+   --radius-xs: 2px;
+   --radius-sm: 5px;
+   --radius-pill: 999px;
+   --accent-border: 3px;
+   --ease-out: cubic-bezier(0.1, 0, 0, 1);
+   --ease-smooth: cubic-bezier(0.43, 0.2, 0.02, 1);
+   --header-height: 72px;
+   --sidebar-width: 260px;
+   --shadow-card: 0 1px 2px rgba(25, 28, 52, 0.06), 0 8px 24px rgba(25, 28, 52, 0.06);
+   --shadow-pop: 0 20px 60px rgba(1, 30, 65, 0.25);
+   --focus-ring: 2px solid var(--color-primary);
+}
+
+/* Dark mode: follows Windows unless switched in the header (html[data-theme]) */
+@media (prefers-color-scheme: dark) {
+   :root:not([data-theme='light']) {
+      --color-primary: #3b82d9;
+      --color-secondary: #2b3352;
+      --color-bg-deep: #070b18;
+      --color-bg-tint: #0e1220;
+      --color-bg-light: #161b2c;
+      --color-card-light: #20263b;
+      --color-text-dark: #e3e6ee;
+      --color-text-muted: #9aa3b4;
+      --color-text-subtle: #6f788c;
+      --color-border: #283049;
+      --color-border-input: #343c58;
+      --color-border-card: rgba(255, 255, 255, 0.08);
+      --color-success: #3fbf7f;
+      --color-error: #ff5c7a;
+      --color-placeholder: #6f7891;
+      --color-heading: #eef0f6;
+      --color-hover: #1c2236;
+      --color-surface-2: #222841;
+      --color-danger-tint: #3b1a27;
+      --color-warn-tint: #392d15;
+      --color-ok-tint: #15342a;
+      --color-tint-strong: #2b3656;
+      --mix-base: #161b2c;
+      --mix-ink: #ffffff;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 24px rgba(0, 0, 0, 0.25);
+      --shadow-pop: 0 20px 60px rgba(0, 0, 0, 0.55);
+      color-scheme: dark;
+   }
+}
+
+:root[data-theme='dark'] {
+   --color-primary: #3b82d9;
+   --color-secondary: #2b3352;
+   --color-bg-deep: #070b18;
+   --color-bg-tint: #0e1220;
+   --color-bg-light: #161b2c;
+   --color-card-light: #20263b;
+   --color-text-dark: #e3e6ee;
+   --color-text-muted: #9aa3b4;
+   --color-text-subtle: #6f788c;
+   --color-border: #283049;
+   --color-border-input: #343c58;
+   --color-border-card: rgba(255, 255, 255, 0.08);
+   --color-success: #3fbf7f;
+   --color-error: #ff5c7a;
+   --color-placeholder: #6f7891;
+   --color-heading: #eef0f6;
+   --color-hover: #1c2236;
+   --color-surface-2: #222841;
+   --color-danger-tint: #3b1a27;
+   --color-warn-tint: #392d15;
+   --color-ok-tint: #15342a;
+   --color-tint-strong: #2b3656;
+   --mix-base: #161b2c;
+   --mix-ink: #ffffff;
+   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 24px rgba(0, 0, 0, 0.25);
+   --shadow-pop: 0 20px 60px rgba(0, 0, 0, 0.55);
+   color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+   box-sizing: border-box;
+   margin: 0;
+   padding: 0;
+}
+
+html {
+   -webkit-text-size-adjust: 100%;
+   scrollbar-gutter: stable;
+}
+
+body {
+   min-height: 100vh;
+   background-color: var(--color-bg-tint);
+   color: var(--color-text-dark);
+   font-family: var(--font-main);
+   font-size: 15px;
+   line-height: 1.5;
+   letter-spacing: -0.0216em;
+   -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+   font: inherit;
+   letter-spacing: inherit;
+   color: inherit;
+}
+
+button {
+   background: none;
+   border: 0;
+   cursor: pointer;
+}
+
+ul {
+   list-style: none;
+}
+
+:focus-visible {
+   outline: var(--focus-ring);
+   outline-offset: 3px;
+}
+
+::selection {
+   background-color: var(--color-primary);
+   color: var(--color-text-light);
+}
+
+.sr-only {
+   position: absolute;
+   width: 1px;
+   height: 1px;
+   overflow: hidden;
+   clip: rect(0 0 0 0);
+   white-space: nowrap;
+}
+
+.tabular {
+   font-variant-numeric: tabular-nums;
+}

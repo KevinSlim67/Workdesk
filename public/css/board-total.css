@@ -1,0 +1,18 @@
+/* Day total under the task list */
+
+/* Day total under the task list */
+
+.list-total {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 12px;
+   margin-top: 14px;
+   padding-top: 14px;
+   border-top: 1px solid var(--color-border);
+}
+
+.list-total-count {
+   color: var(--color-text-muted);
+   font-size: 13px;
+}

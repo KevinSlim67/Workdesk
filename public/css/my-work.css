@@ -1,0 +1,249 @@
+/* My work */
+
+/* My work */
+
+.work-tabs {
+   display: flex;
+   gap: 4px;
+   margin: 4px 0 18px;
+   border-bottom: 1px solid var(--color-border);
+}
+
+.work-tab {
+   position: relative;
+   padding: 10px 16px 12px;
+   color: var(--color-text-muted);
+   font-size: 15px;
+   font-weight: 600;
+   transition: color 0.3s var(--ease-smooth);
+}
+
+.work-tab::after {
+   position: absolute;
+   right: 12px;
+   bottom: -1px;
+   left: 12px;
+   height: 3px;
+   border-radius: 3px 3px 0 0;
+   background-color: var(--color-primary);
+   transform: scaleX(0);
+   transition: transform 0.3s var(--ease-smooth);
+   content: "";
+}
+
+.work-tab:hover {
+   color: var(--color-heading);
+}
+
+.work-tab.is-active {
+   color: var(--color-heading);
+}
+
+.work-tab.is-active::after {
+   transform: scaleX(1);
+}
+
+.work-controls {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: flex-end;
+   gap: 12px 20px;
+   margin-bottom: 22px;
+}
+
+.work-control {
+   display: flex;
+   flex-direction: column;
+   gap: 6px;
+}
+
+.work-control > span {
+   color: var(--color-text-muted);
+   font-size: 11px;
+   font-weight: 700;
+   letter-spacing: 0.04em;
+   text-transform: uppercase;
+}
+
+.work-search {
+   width: 240px;
+   max-width: 100%;
+}
+
+.work-group + .work-group {
+   margin-top: 26px;
+}
+
+.work-group-head {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   margin-bottom: 10px;
+}
+
+.work-group-head h3 {
+   margin: 0;
+   color: var(--color-heading);
+   font-size: 16px;
+   font-weight: 700;
+}
+
+.work-group-meta {
+   color: var(--color-text-muted);
+   font-size: 13px;
+}
+
+.proj-grid {
+   display: grid;
+   grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+   gap: 20px;
+   align-items: start;
+}
+
+.proj-grid .card + .card {
+   margin-top: 0;
+}
+
+.proj-card {
+   display: flex;
+   flex-direction: column;
+   gap: 14px;
+   border-top: 3px solid var(--dot);
+}
+
+.proj-card.is-running {
+   box-shadow: var(--shadow-card), 0 0 0 1.5px color-mix(in srgb, var(--color-primary) 35%, transparent);
+}
+
+.proj-card-head {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+}
+
+.proj-card-name {
+   flex: 1;
+   color: var(--color-heading);
+   font-size: 18px;
+   font-weight: 700;
+   text-align: left;
+   transition: color 0.3s var(--ease-smooth);
+}
+
+.proj-card-name:hover {
+   color: var(--color-primary);
+}
+
+.proj-live {
+   padding: 2px 8px;
+   border-radius: 99px;
+   background-color: var(--color-bg-tint);
+   color: var(--color-primary);
+   font-size: 11px;
+   font-weight: 700;
+}
+
+.proj-facts {
+   display: grid;
+   grid-template-columns: repeat(4, minmax(0, 1fr));
+   gap: 8px;
+}
+
+.proj-facts div {
+   display: flex;
+   flex-direction: column;
+   gap: 2px;
+   padding: 8px 10px;
+   border-radius: var(--radius-sm);
+   background-color: color-mix(in srgb, var(--color-bg-tint) 40%, var(--mix-base));
+}
+
+.proj-facts strong {
+   color: var(--color-heading);
+   font-size: 15px;
+}
+
+.proj-facts span {
+   color: var(--color-text-muted);
+   font-size: 11px;
+}
+
+.proj-bar {
+   display: flex;
+   gap: 2px;
+   height: 8px;
+   overflow: hidden;
+   border-radius: 99px;
+   background-color: var(--color-surface-2);
+}
+
+.proj-bar i {
+   min-width: 4px;
+   background-color: var(--seg);
+}
+
+.proj-legends {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 6px 14px;
+   margin-top: -6px;
+}
+
+.proj-legend {
+   display: inline-flex;
+   align-items: center;
+   gap: 6px;
+   color: var(--color-text-muted);
+   font-size: 12px;
+}
+
+.proj-legend i {
+   width: 8px;
+   height: 8px;
+   border-radius: 50%;
+   background-color: var(--seg);
+}
+
+.proj-subs {
+   display: flex;
+   flex-direction: column;
+   border-top: 1px solid var(--color-border);
+}
+
+.proj-sub {
+   display: grid;
+   grid-template-columns: auto minmax(0, 1fr) 90px auto;
+   align-items: center;
+   gap: 10px;
+   padding: 9px 4px;
+   border-bottom: 1px solid var(--color-border);
+   text-align: left;
+   transition: background-color 0.25s var(--ease-smooth);
+}
+
+.proj-sub:hover {
+   background-color: color-mix(in srgb, var(--color-bg-tint) 40%, var(--mix-base));
+}
+
+.proj-sub-name {
+   overflow: hidden;
+   color: var(--color-heading);
+   font-size: 14px;
+   font-weight: 600;
+   text-overflow: ellipsis;
+   white-space: nowrap;
+}
+
+.proj-sub .proj-bar {
+   height: 6px;
+}
+
+.proj-sub-meta {
+   color: var(--color-text-muted);
+   font-size: 12px;
+   white-space: nowrap;
+}
+
+.proj-last {
+   margin: 0;
+}

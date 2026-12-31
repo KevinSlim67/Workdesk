@@ -1,0 +1,84 @@
+/* Tabs inside the task and work item windows */
+
+/* Tabs inside the task and work item windows */
+.modal-tabs {
+   position: sticky;
+   top: -24px;
+   z-index: 2;
+   display: flex;
+   gap: 4px;
+   margin: -24px -24px 0;
+   padding: 0 24px;
+   border-bottom: 1px solid var(--color-border);
+   background-color: var(--color-bg-light);
+}
+
+.modal-tab {
+   display: inline-flex;
+   align-items: center;
+   gap: 8px;
+   padding: 14px 12px 12px;
+   border-bottom: 3px solid transparent;
+   color: var(--color-text-muted);
+   font-size: 14px;
+   font-weight: 600;
+   transition: color 0.2s var(--ease-smooth), border-color 0.2s var(--ease-smooth);
+}
+
+.modal-tab:hover {
+   color: var(--color-heading);
+}
+
+.modal-tab.is-active {
+   border-bottom-color: var(--color-primary);
+   color: var(--color-heading);
+}
+
+.modal-tab .tab-count {
+   background-color: var(--color-bg-tint);
+}
+
+.modal-tab .tab-count[hidden] {
+   display: none;
+}
+
+.modal-tab.is-active .tab-count {
+   background-color: var(--color-secondary);
+   color: var(--color-text-light);
+}
+
+.tab-dot {
+   width: 7px;
+   height: 7px;
+   border-radius: 50%;
+   background-color: var(--color-accent);
+}
+
+.modal-pane {
+   display: flex;
+   flex-direction: column;
+   gap: 18px;
+}
+
+.modal-pane[hidden] {
+   display: none;
+}
+
+.modal-tabs:not(:first-child) {
+   margin-top: -6px;
+}
+
+/* The tab already says "Time" */
+.modal-pane[data-pane="time"] .time-head > .section-label {
+   display: none;
+}
+
+/* Windows with tabs keep one size whichever tab is open (the content scrolls inside) */
+.modal-form:has(.modal-tabs) {
+   height: min(760px, calc(100vh - 48px));
+}
+
+.modal-form:has(.modal-tabs) .modal-body {
+   flex: 1;
+   min-height: 0;
+}

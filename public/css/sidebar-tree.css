@@ -1,0 +1,113 @@
+/* Sidebar resize and project ordering */
+
+/* Sidebar resize and project ordering */
+
+.sidebar-resizer {
+   position: sticky;
+   top: var(--header-height);
+   z-index: 5;
+   flex: none;
+   width: 9px;
+   height: calc(100vh - var(--header-height));
+   margin-inline: -5px -4px;
+   cursor: col-resize;
+   touch-action: none;
+}
+
+.sidebar-resizer::after {
+   content: '';
+   position: absolute;
+   top: 0;
+   bottom: 0;
+   left: 4px;
+   width: 2px;
+   background-color: var(--color-primary);
+   opacity: 0;
+   transition: opacity 0.18s var(--ease-smooth);
+}
+
+.sidebar-resizer:hover::after,
+.sidebar-resizer:focus-visible::after,
+body.is-resizing .sidebar-resizer::after {
+   opacity: 1;
+}
+
+.sidebar-resizer:focus-visible {
+   outline: none;
+}
+
+body.is-resizing {
+   cursor: col-resize;
+   user-select: none;
+}
+
+.nav-link[draggable='true'] {
+   cursor: grab;
+}
+
+.nav-link.is-dragging {
+   opacity: 0.4;
+}
+
+.nav-link.is-drop-before {
+   box-shadow: 0 -2px 0 var(--color-primary);
+}
+
+.nav-link.is-drop-after {
+   box-shadow: 0 2px 0 var(--color-primary);
+}
+
+.task-actions {
+   display: flex;
+   gap: 2px;
+   opacity: 0.35;
+   transition: opacity 0.3s;
+}
+
+.task:hover .task-actions,
+.task:focus-within .task-actions {
+   opacity: 1;
+}
+
+.empty {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 10px;
+   padding: 48px 24px;
+   border: 1.5px dashed var(--color-border-card);
+   border-radius: var(--radius-sm);
+   color: var(--color-text-muted);
+   text-align: center;
+}
+
+.empty strong {
+   color: var(--color-heading);
+   font-size: 17px;
+}
+
+.day-group + .day-group {
+   margin-top: 28px;
+}
+
+.day-head {
+   display: flex;
+   align-items: baseline;
+   justify-content: space-between;
+   gap: 12px;
+   margin-bottom: 10px;
+   padding-bottom: 8px;
+   border-bottom: 1px solid var(--color-border-card);
+}
+
+.day-head h3 {
+   color: var(--color-heading);
+   font-size: 16px;
+   font-weight: 700;
+}
+
+.day-head span {
+   color: var(--color-text-muted);
+   font-size: 14px;
+   font-weight: 600;
+}

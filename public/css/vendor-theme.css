@@ -1,0 +1,323 @@
+/* Select2 and date picker, restyled */
+
+/* Select2 (Kettaneh theme) */
+
+@keyframes select-open-below {
+   from {
+      opacity: 0;
+      transform: translateY(-8px);
+   }
+}
+
+@keyframes select-open-above {
+   from {
+      opacity: 0;
+      transform: translateY(8px);
+   }
+}
+
+.select2-container {
+   font-family: var(--font-main);
+   letter-spacing: -0.0216em;
+}
+
+.select2-container--default .select2-selection--single.select2-kettaneh {
+   display: flex;
+   align-items: center;
+   height: 44px;
+   border: 1px solid var(--color-border-input);
+   border-radius: var(--radius-pill);
+   background-color: var(--color-bg-light);
+   outline: none;
+   transition: border-color 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
+}
+
+.select2-container--default .select2-selection--single.select2-kettaneh:hover {
+   border-color: var(--color-text-subtle);
+}
+
+.select2-container--default .select2-selection--single.select2-kettaneh .select2-selection__rendered {
+   flex: 1 1 auto;
+   padding-inline: 20px 46px;
+   color: var(--color-text-dark);
+   font-size: 15px;
+   line-height: 1.5;
+}
+
+.select2-container--default .select2-selection--single.select2-kettaneh .select2-selection__placeholder {
+   color: var(--color-placeholder);
+}
+
+.select2-container--default .select2-selection--single.select2-kettaneh .select2-selection__arrow {
+   position: absolute;
+   top: 0;
+   bottom: 0;
+   right: 14px;
+   display: flex;
+   align-items: center;
+   width: 28px;
+   height: auto;
+}
+
+.select2-container--default .select2-selection--single.select2-kettaneh .select2-selection__arrow b {
+   position: static;
+   width: 28px;
+   height: 28px;
+   margin: 0;
+   border: 0;
+   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27.6949 27.6949' fill='none'%3E%3Cpath d='M19.5771 10.9805L13.8472 16.7104L8.11719 10.9805' stroke-width='1.90999' stroke-miterlimit='10' stroke-linecap='round' stroke-linejoin='round' stroke='%23171A1F'/%3E%3C/svg%3E") center / contain no-repeat;
+   transition: transform 0.4s var(--ease-smooth);
+}
+
+.select2-container--default .select2-selection--single.select2-kettaneh.is-sm {
+   height: 36px;
+}
+
+.select2-container--default .select2-selection--single.select2-kettaneh.is-sm .select2-selection__rendered {
+   padding-inline: 14px 38px;
+   font-size: 14px;
+}
+
+.select2-container--default .select2-selection--single.select2-kettaneh.is-sm .select2-selection__arrow {
+   right: 8px;
+}
+
+.select2-container--default.select2-container--focus .select2-selection--single.select2-kettaneh,
+.select2-container--default.select2-container--open .select2-selection--single.select2-kettaneh {
+   border-color: var(--color-primary);
+   box-shadow: 0 0 0 3px rgba(0, 85, 184, 0.12);
+}
+
+.select2-container--default.select2-container--open.select2-container--below .select2-selection--single.select2-kettaneh,
+.select2-container--default.select2-container--open.select2-container--above .select2-selection--single.select2-kettaneh {
+   border-radius: var(--radius-pill);
+}
+
+.select2-container--default.select2-container--open .select2-selection--single.select2-kettaneh .select2-selection__arrow b {
+   transform: rotate(180deg);
+}
+
+.select2-container--default .select2-dropdown.select2-kettaneh {
+   z-index: 1060;
+   overflow: hidden;
+   border: 0;
+   border-radius: var(--radius-sm);
+   background-color: rgba(25, 28, 52, 0.85);
+   -webkit-backdrop-filter: blur(16px);
+   backdrop-filter: blur(16px);
+   color: var(--color-text-light);
+   font-size: 14px;
+   line-height: 1.5;
+}
+
+.select2-container--default .select2-dropdown.select2-kettaneh.select2-dropdown--below {
+   margin-top: 8px;
+   border-radius: var(--radius-sm);
+   animation: select-open-below 0.45s var(--ease-smooth);
+}
+
+.select2-container--default .select2-dropdown.select2-kettaneh.select2-dropdown--above {
+   margin-top: -8px;
+   border-radius: var(--radius-sm);
+   animation: select-open-above 0.45s var(--ease-smooth);
+}
+
+.select2-container--default .select2-dropdown.select2-kettaneh .select2-search--dropdown {
+   padding: 8px;
+}
+
+.select2-container--default .select2-dropdown.select2-kettaneh .select2-search--dropdown .select2-search__field {
+   height: 36px;
+   padding-inline: 12px;
+   border: 1px solid var(--color-border-inverse);
+   border-radius: var(--radius-pill);
+   background-color: transparent;
+   color: var(--color-text-light);
+   font-family: inherit;
+   font-size: 14px;
+}
+
+.select2-container--default .select2-dropdown.select2-kettaneh .select2-search--dropdown .select2-search__field:focus,
+.select2-container--default .select2-dropdown.select2-kettaneh .select2-search--dropdown .select2-search__field:focus-visible {
+   border-color: rgba(255, 255, 255, 0.7);
+   outline: none;
+}
+
+.select2-container--default .select2-dropdown.select2-kettaneh .select2-search--dropdown .select2-search__field::placeholder {
+   color: rgba(255, 255, 255, 0.5);
+}
+
+.select2-container--default .select2-dropdown.select2-kettaneh .select2-results > .select2-results__options {
+   max-height: 240px;
+   padding: 8px;
+   scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+   scrollbar-width: thin;
+}
+
+.select2-container--default .select2-dropdown.select2-kettaneh .select2-search--dropdown:not(.select2-search--hide) + .select2-results > .select2-results__options {
+   padding-top: 0;
+}
+
+.select2-container--default .select2-dropdown.select2-kettaneh .select2-results__option {
+   padding: 8px 12px;
+   border-radius: var(--radius-xs);
+   transition: background-color 0.3s var(--ease-smooth), color 0.3s var(--ease-smooth);
+}
+
+.select2-container--default .select2-dropdown.select2-kettaneh .select2-results__option--group {
+   padding: 0;
+}
+
+.select2-container--default .select2-dropdown.select2-kettaneh .select2-results__group {
+   padding: 10px 12px 4px;
+   color: var(--color-accent-bright);
+   font-size: 11px;
+   font-weight: 700;
+   letter-spacing: 0.04em;
+   text-transform: uppercase;
+}
+
+.select2-container--default .select2-dropdown.select2-kettaneh .select2-results__option .select2-results__option {
+   padding-left: 12px;
+}
+
+.select2-container--default .select2-dropdown.select2-kettaneh .select2-results__option--highlighted.select2-results__option--selectable {
+   background-color: var(--color-border-inverse-subtle);
+   color: var(--color-text-light);
+}
+
+.select2-container--default .select2-dropdown.select2-kettaneh .select2-results__option--selected {
+   background-color: rgba(255, 255, 255, 0.2);
+   color: var(--color-text-light);
+   font-weight: 700;
+}
+
+.select2-container--default .select2-dropdown.select2-kettaneh .select2-results__option--disabled {
+   color: rgba(255, 255, 255, 0.5);
+}
+
+/* Date picker (Kettaneh admin datepicker, restyled) */
+
+.date-view {
+   padding-right: 44px;
+   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23191c34' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E");
+   background-position: right 16px center;
+   background-repeat: no-repeat;
+   background-size: 16px;
+   cursor: pointer;
+}
+
+.date-view.input-sm {
+   padding-right: 36px;
+   background-position: right 12px center;
+}
+
+.dt-pair {
+   display: grid;
+   grid-template-columns: minmax(0, 1fr) 128px;
+   gap: 6px;
+}
+
+.datepicker.datepicker-dropdown {
+   z-index: 1060 !important;
+   margin-top: 8px;
+   padding: 12px;
+   border: 0;
+   border-radius: var(--radius-sm);
+   background-color: var(--color-bg-light);
+   box-shadow: var(--shadow-pop);
+   color: var(--color-text-dark);
+   font-family: var(--font-main);
+   font-size: 13px;
+   letter-spacing: -0.0216em;
+   animation: select-open-below 0.4s var(--ease-smooth);
+}
+
+.datepicker.datepicker-dropdown {
+   position: absolute;
+   min-width: 0;
+   list-style: none;
+}
+
+.datepicker.datepicker-dropdown > div:not([style*='none']) {
+   display: block;
+}
+
+.datepicker.datepicker-dropdown::before,
+.datepicker.datepicker-dropdown::after {
+   display: none;
+}
+
+.datepicker.datepicker-dropdown table tr td,
+.datepicker.datepicker-dropdown table tr th {
+   width: 36px;
+   height: 34px;
+   border: 0;
+   border-radius: var(--radius-pill);
+   text-shadow: none;
+   transition: background-color 0.18s var(--ease-smooth), color 0.18s var(--ease-smooth);
+}
+
+.datepicker.datepicker-dropdown .datepicker-switch,
+.datepicker.datepicker-dropdown .prev,
+.datepicker.datepicker-dropdown .next {
+   color: var(--color-heading);
+   font-size: 14px;
+   font-weight: 700;
+}
+
+.datepicker.datepicker-dropdown .dow {
+   color: var(--color-text-subtle);
+   font-size: 11px;
+   font-weight: 700;
+   text-transform: uppercase;
+}
+
+.datepicker.datepicker-dropdown table tr td.day:hover,
+.datepicker.datepicker-dropdown table tr td.focused,
+.datepicker.datepicker-dropdown .datepicker-switch:hover,
+.datepicker.datepicker-dropdown .prev:hover,
+.datepicker.datepicker-dropdown .next:hover,
+.datepicker.datepicker-dropdown tfoot tr th:hover,
+.datepicker.datepicker-dropdown table tr td span:hover,
+.datepicker.datepicker-dropdown table tr td span.focused {
+   background-color: var(--color-bg-tint);
+   color: var(--color-heading);
+}
+
+.datepicker.datepicker-dropdown table tr td.old,
+.datepicker.datepicker-dropdown table tr td.new {
+   color: var(--color-text-subtle);
+}
+
+.datepicker.datepicker-dropdown table tr td.today,
+.datepicker.datepicker-dropdown table tr td.today:hover {
+   background: none;
+   box-shadow: inset 0 0 0 1.5px var(--color-accent);
+   color: var(--color-heading);
+   font-weight: 700;
+}
+
+.datepicker.datepicker-dropdown table tr td.active,
+.datepicker.datepicker-dropdown table tr td.active:hover,
+.datepicker.datepicker-dropdown table tr td.active.today,
+.datepicker.datepicker-dropdown table tr td span.active,
+.datepicker.datepicker-dropdown table tr td span.active:hover {
+   background: var(--color-primary);
+   box-shadow: none;
+   color: var(--color-text-light);
+   font-weight: 700;
+   text-shadow: none;
+}
+
+.datepicker.datepicker-dropdown table tr td span {
+   height: 48px;
+   line-height: 48px;
+   border-radius: var(--radius-sm);
+}
+
+.datepicker.datepicker-dropdown tfoot tr th {
+   padding-top: 4px;
+   color: var(--color-primary);
+   font-weight: 700;
+}

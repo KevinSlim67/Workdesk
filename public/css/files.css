@@ -1,0 +1,198 @@
+/* Attached files */
+
+/* Attached files */
+.files-box {
+   display: flex;
+   flex-direction: column;
+   gap: 8px;
+}
+
+.files-list {
+   display: flex;
+   flex-direction: column;
+   border: 1px solid var(--color-border);
+   border-radius: var(--radius-sm);
+}
+
+.file-row {
+   display: flex;
+   align-items: center;
+   gap: 4px;
+   padding-right: 8px;
+}
+
+.file-row + .file-row {
+   border-top: 1px solid var(--color-border);
+}
+
+.file-open {
+   display: flex;
+   flex: 1;
+   align-items: center;
+   gap: 12px;
+   min-width: 0;
+   padding: 10px 12px;
+   text-align: left;
+   transition: background-color 0.18s var(--ease-smooth);
+}
+
+.file-open:hover {
+   background-color: var(--color-bg-tint);
+}
+
+.file-icon {
+   display: inline-flex;
+   flex: none;
+   align-items: center;
+   justify-content: center;
+   width: 30px;
+   height: 30px;
+   border-radius: 50%;
+   background-color: var(--color-bg-tint);
+   color: var(--color-primary);
+}
+
+.file-icon svg {
+   width: 15px;
+   height: 15px;
+}
+
+.file-main {
+   display: flex;
+   flex: 1;
+   flex-direction: column;
+   min-width: 0;
+   text-align: left;
+}
+
+.file-main strong,
+.file-main span {
+   overflow: hidden;
+   text-overflow: ellipsis;
+   white-space: nowrap;
+}
+
+.file-main strong {
+   color: var(--color-heading);
+   font-size: 14px;
+}
+
+.file-main span {
+   color: var(--color-text-muted);
+   font-size: 12px;
+}
+
+.files-drop {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: space-between;
+   gap: 8px 16px;
+   padding: 12px 14px;
+   border: 1.5px dashed var(--color-border-card);
+   border-radius: var(--radius-sm);
+   color: var(--color-text-muted);
+   font-size: 13px;
+   transition: border-color 0.18s var(--ease-smooth), background-color 0.18s var(--ease-smooth);
+}
+
+.files-drop-text {
+   display: inline-flex;
+   align-items: center;
+   gap: 8px;
+}
+
+.files-drop svg {
+   width: 16px;
+   height: 16px;
+}
+
+.files-drop-actions {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 4px 14px;
+}
+
+.files-drop-actions .link-btn {
+   font-size: 13px;
+   cursor: pointer;
+}
+
+.files-box.is-file-over .files-drop {
+   border-color: var(--color-primary);
+   background-color: rgba(0, 85, 184, 0.05);
+   color: var(--color-heading);
+}
+
+.files-box.is-busy .files-drop {
+   pointer-events: none;
+   animation: blink 1.2s ease-in-out infinite;
+}
+
+.files-link {
+   display: flex;
+   gap: 8px;
+}
+
+.files-link[hidden] {
+   display: none;
+}
+
+.files-link .input {
+   flex: 1;
+   min-width: 0;
+}
+
+.files-card + .files-card {
+   margin-top: 16px;
+}
+
+.files-card .card-title {
+   margin-bottom: 12px;
+}
+
+.files-elsewhere {
+   display: flex;
+   flex-direction: column;
+   border: 1px solid var(--color-border);
+   border-radius: var(--radius-sm);
+}
+
+.files-elsewhere-row {
+   display: flex;
+   align-items: center;
+   gap: 14px;
+   padding: 10px 12px;
+   text-align: left;
+   transition: background-color 0.18s var(--ease-smooth);
+}
+
+.files-elsewhere-row + .files-elsewhere-row {
+   border-top: 1px solid var(--color-border);
+}
+
+.files-elsewhere-row:hover {
+   background-color: var(--color-bg-tint);
+}
+
+.files-elsewhere-row .file-main {
+   flex: 0 1 260px;
+}
+
+.files-elsewhere-names {
+   flex: 1;
+   min-width: 0;
+   overflow: hidden;
+   color: var(--color-text-muted);
+   font-size: 13px;
+   text-overflow: ellipsis;
+   white-space: nowrap;
+}
+
+/* Empty message in the links, files, emails and people boxes: flush with the section title, no list padding */
+.files-box-list > .log-empty,
+.links-box-list > .log-empty,
+.people-box-list > .log-empty,
+.email-box-list > .log-empty {
+   padding: 0 0 4px;
+}
